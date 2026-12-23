@@ -28,30 +28,32 @@ function pages(count: number) {
   });
 }
 
+// Example topics. Each one names a real paper on arXiv.
 const islands = [
-  { x: 92, y: 82, radius: 38, seed: 1, papers: 4 },
-  { x: 262, y: 166, radius: 46, seed: 2.4, papers: 7 },
-  { x: 400, y: 64, radius: 31, seed: 4, papers: 3 },
-  { x: 545, y: 150, radius: 48, seed: 5.2, papers: 8 },
-  { x: 92, y: 206, radius: 20, seed: 0.4, papers: 1 },
+  { x: 92, y: 82, radius: 38, seed: 1, papers: 4, topic: 'Graph networks', title: 'Graph Attention Networks' },
+  { x: 262, y: 166, radius: 46, seed: 2.4, papers: 7, topic: 'Reinforcement learning', title: 'Proximal Policy Optimization Algorithms' },
+  { x: 400, y: 64, radius: 31, seed: 4, papers: 3, topic: 'Diffusion', title: 'Denoising Diffusion Probabilistic Models' },
+  { x: 545, y: 150, radius: 48, seed: 5.2, papers: 8, topic: 'Transformers', title: 'Attention Is All You Need' },
+  { x: 92, y: 206, radius: 20, seed: 0.4, papers: 1, topic: 'Scaling', title: 'Scaling Laws for Neural Language Models' },
 ];
 ---
 
 <div class="figure" id="islands">
-  <svg viewBox="0 0 640 250" role="img" aria-label="Five separate islands, each holding one reader’s papers">
+  <svg viewBox="0 0 640 250" role="img" aria-label="Five islands, one for each topic, holding the papers saved about it">
     {
-      islands.map(({ x, y, radius, seed, papers }) => (
-        <g class="island" data-papers={papers} transform={`translate(${x} ${y})`}>
+      islands.map(({ x, y, radius, seed, papers, topic, title }) => (
+        <g class="island" data-text={`${topic}: “${title}”${papers > 1 ? ` and ${papers - 1} more` : ''}`} transform={`translate(${x} ${y})`}>
           <path class="depth far" d={coast(radius * 1.62, seed)} opacity=".45" />
           <path class="depth mid" d={coast(radius * 1.4, seed)} opacity=".7" />
           <path class="depth near" d={coast(radius * 1.19, seed)} />
           <path class="land" d={coast(radius, seed)} />
           {pages(papers).map((d) => <path class="page" d={d} />)}
+          <path class="reach" d={coast(radius * 1.62, seed)} />
         </g>
       ))
     }
   </svg>
-  <div class="caption"><span data-caption>Each island is one reader</span></div>
+  <div class="caption"><span data-caption>A made-up library</span></div>
 </div>
 
 <script>
@@ -59,27 +61,30 @@ const islands = [
   const islands = [...figure.querySelectorAll<SVGGElement>('.island')];
   const caption = figure.querySelector('[data-caption]')!;
 
+  const usual = caption.textContent;
+
+  const show = (island?: SVGGElement) => {
+    islands.forEach((other) => other.classList.toggle('on', other === island));
+    caption.textContent = island?.dataset.text ?? usual;
+  };
+  // Only the still, invisible outline listens, so a moving coastline can't slip out from under the pointer.
   for (const island of islands) {
-    const papers = Number(island.dataset.papers);
-    const show = () => {
-      islands.forEach((other) => other.classList.toggle('on', other === island));
-      caption.textContent =
-        papers === 1
-          ? 'An example reader with 1 saved paper. No one else can see it.'
-          : `An example reader with ${papers} saved papers. No one else can see them.`;
-    };
-    island.addEventListener('pointerenter', show);
-    island.addEventListener('click', show);
-    island.addEventListener('pointerleave', () => {
-      island.classList.remove('on');
-      caption.textContent = 'Each island is one reader';
-    });
+    const reach = island.querySelector('.reach')!;
+    reach.addEventListener('pointerenter', () => show(island));
+    reach.addEventListener('pointerleave', () => show());
   }
 </script>
 
 <style>
   path {
     transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), fill 0.5s;
+  }
+  .island path {
+    pointer-events: none;
+  }
+  .island .reach {
+    fill: transparent;
+    pointer-events: all;
   }
   .depth {
     fill: none;
@@ -111,5 +116,11 @@ const islands = [
   }
   .on .page {
     fill: var(--red);
+  }
+  /* The longest topic takes two lines on a phone, so the space is kept for it. */
+  @media (max-width: 700px) {
+    .caption {
+      min-height: 48px;
+    }
   }
 </style>
