@@ -1,10 +1,10 @@
 ---
 title: Oracle Search
-plate: 1
+plate: 2
 year: 2025
 note: a search that corrects itself
 summary: Describe the Magic card you want in plain English. The system searches, judges its own results, and decides whether to try again.
-marker: { letter: 2, side: top }
+marker: { letter: 4, side: bottom }
 figure: search-loop
 tools: [Python, TypeScript, FastAPI, React, PostgreSQL, Docker, Azure, OpenAI API, WebSockets]
 links:

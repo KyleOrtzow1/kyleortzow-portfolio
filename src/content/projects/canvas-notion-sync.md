@@ -1,11 +1,11 @@
 ---
 title: Canvas–Notion Sync
-plate: 4
+plate: 1
 year: 2025
 note: homework, filed by itself
 summary: A Chrome extension that copies Canvas assignments into Notion every thirty minutes.
 key: One mark for each sync in a day.
-marker: { letter: 8, side: bottom }
+marker: { letter: 2, side: top }
 figure: sync-dial
 tools: [JavaScript, Chrome extensions, Canvas API, Notion API, Web Crypto]
 links:

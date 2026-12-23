@@ -8,6 +8,8 @@ const page = await browser.newPage({
   reducedMotion: 'reduce',
 });
 await page.goto(process.argv[2] ?? 'http://localhost:4321');
+// The dev server may reload the page once after its first start, so let it settle.
+await page.waitForTimeout(1500);
 await page.addStyleTag({
   content: `
     header, .under, section, footer, .place { display: none !important; }
@@ -15,6 +17,6 @@ await page.addStyleTag({
     main::after { content: 'Software engineer, San Francisco'; display: block; margin-top: 18px; font-size: 32px; }
   `,
 });
-await page.waitForTimeout(1500);
+await page.waitForTimeout(300);
 await page.screenshot({ path: 'public/og.png' });
 await browser.close();
