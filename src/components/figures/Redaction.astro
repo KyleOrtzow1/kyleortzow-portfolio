@@ -1,0 +1,69 @@
+---
+// A made-up message, with the details the model is trained to find. "Remove" hides them.
+const parts: (string | [detail: string, kind: string])[] = [
+  'Hi, I’m ',
+  ['Maya Okafor', 'name'],
+  '. You can write to me at ',
+  ['maya.okafor@example.com', 'email'],
+  ' or visit the studio at ',
+  ['1200 Harbor Lane', 'address'],
+  '. My work is at ',
+  ['mayaokafor.example', 'web address'],
+  ', and I post as ',
+  ['maya_draws', 'username'],
+  '.',
+];
+---
+
+<div class="figure" id="redaction">
+  <p class="message">
+    {parts.map((part) => (typeof part === 'string' ? part : <mark data-kind={part[1]}><span>{part[0]}</span></mark>))}
+  </p>
+  <div class="caption">
+    <span>A made-up example</span>
+    <button class="quiet" type="button" aria-pressed="false">Remove the details</button>
+  </div>
+</div>
+
+<script>
+  const figure = document.getElementById('redaction')!;
+  const button = figure.querySelector('button')!;
+  const marks = [...figure.querySelectorAll<HTMLElement>('mark')];
+  const originals = marks.map((m) => m.textContent ?? '');
+
+  button.addEventListener('click', () => {
+    const hide = button.getAttribute('aria-pressed') !== 'true';
+    button.setAttribute('aria-pressed', String(hide));
+    button.textContent = hide ? 'Show the details' : 'Remove the details';
+    marks.forEach((mark, i) => {
+      mark.classList.toggle('hidden', hide);
+      mark.querySelector('span')!.textContent = hide ? mark.dataset.kind! : originals[i];
+    });
+  });
+</script>
+
+<style>
+  .message {
+    font-size: 25px;
+    line-height: 1.75;
+    padding: 12px 0;
+  }
+  mark {
+    background: none;
+    color: inherit;
+    border-bottom: 3px solid var(--red);
+    transition: background-color 0.4s, color 0.4s;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+  mark.hidden {
+    background: var(--red);
+    color: var(--bg);
+    padding-inline: 8px;
+  }
+  @media (max-width: 700px) {
+    .message {
+      font-size: 21px;
+    }
+  }
+</style>

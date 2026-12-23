@@ -1,22 +1,19 @@
 {
-  "version": 2,
+  "framework": "astro",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/src/assets/resume/kyle_ortzow_resume.pdf",
+      "destination": "/kyle-ortzow-resume.pdf",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
-      "source": "/src/css/(.*)",
+      "source": "/_astro/(.*)",
       "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
-      ]
-    },
-    {
-      "source": "/src/assets/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
       ]
     }
   ]

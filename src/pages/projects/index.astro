@@ -1,0 +1,60 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getProjects, projectUrl } from '../../data/projects';
+
+const projects = await getProjects();
+---
+
+<Base title="Projects" description="Every project in Kyle Ortzow’s atlas, in order.">
+  <h1>Projects</h1>
+  <ol>
+    {
+      projects.map(({ id, data }) => (
+        <li>
+          <h2>
+            <a href={projectUrl(id)}>{data.title}</a>
+          </h2>
+          <p>{data.summary}</p>
+          <span class="year">{data.year}</span>
+        </li>
+      ))
+    }
+  </ol>
+</Base>
+
+<style>
+  h1 {
+    border-top: 1.5px solid var(--rule);
+    padding: 26px 0 28px;
+    font-size: clamp(44px, 5.4vw, 76px);
+    font-weight: 500;
+    line-height: 1.02;
+  }
+  ol {
+    list-style: none;
+    padding: 0;
+  }
+  li {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr) auto;
+    gap: 4px 24px;
+    align-items: baseline;
+    border-top: 1px solid var(--sea);
+    padding: 18px 0;
+  }
+  .year {
+    color: var(--soft);
+  }
+  @media (max-width: 700px) {
+    li {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    li p {
+      grid-column: 1;
+    }
+    .year {
+      grid-column: 2;
+      grid-row: 1;
+    }
+  }
+</style>

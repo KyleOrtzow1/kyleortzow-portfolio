@@ -1,144 +1,45 @@
-# Kyle Ortzow - Portfolio
+# Kyle Ortzow's portfolio
 
-A clean, professional portfolio website showcasing my computer science projects, skills, and experience. Built with vanilla HTML/CSS for maximum performance and simplicity.
+The source of [kyleortzow.com](https://kyleortzow.com), drawn as a statistical atlas in the tradition of William Playfair, Joseph Priestley and the mid-century world atlases. My name is an island on a sea chart, each project has its own figure, and experience is a chart of time.
 
-## Features
+Built with [Astro](https://astro.build), a WebGL shader and no UI framework.
 
-- **Responsive Design** - Mobile-first approach with breakpoints for tablet and desktop
-- **Fast Loading** - No frameworks, minimal dependencies, optimized assets
-- **Clean Architecture** - Organized file structure with separation of concerns
-- **Modern CSS** - CSS Grid, Flexbox, CSS Variables for maintainability
-- **SEO Friendly** - Semantic HTML, proper meta tags, accessibility best practices
+## Run it
 
-## Project Structure
-
-```
-kyleortzow-portfolio/
-├── index.html                      # Main portfolio page
-├── projects/                       # Individual project pages
-│   ├── canvas-notion-sync.html    # Canvas–Notion Sync project
-│   ├── mtg-search-agent.html      # MTG Search Agent project
-│   └── mtgtag.html                # MTGTag project
-├── src/
-│   ├── css/                       # Stylesheets
-│   │   ├── variables.css          # CSS custom properties (colors, spacing)
-│   │   ├── global.css             # Global styles and reset
-│   │   ├── components.css         # Component-specific styles
-│   │   └── responsive.css         # Media queries and responsive design
-│   └── assets/
-│       └── resume/                # Resume PDF and other documents
-│           └── kyle_ortzow_resume.pdf
-├── package.json                   # Project metadata and scripts
-├── vercel.json                    # Vercel deployment configuration
-└── README.md                      # This file
-```
-
-## Tech Stack
-
-- **HTML5** - Semantic markup
-- **CSS3** - Modern styling with Grid, Flexbox, Variables
-- **No JavaScript** - Pure HTML/CSS for simplicity and performance
-- **Vercel** - Deployment and hosting
-
-## Design System
-
-### Color Palette
-
-The site uses a nature-inspired color scheme defined in `src/css/variables.css`:
-
-- **Slate Grey** (`#7C8B92`) - Secondary text, borders
-- **Dim Grey** (`#6D766E`) - Subtle accents
-- **Charcoal Brown** (`#303A2C`) - Primary text
-- **Granite** (`#455944`) - Hover states, emphasis
-- **Dusty Olive** (`#6D764F`) - Primary brand color, CTAs
-- **Cream** (`#f5f4f1`) - Card backgrounds
-- **Light Background** (`#f9f8f6`) - Page background
-
-### Typography
-
-- **Font Family** - System fonts (`-apple-system`, `BlinkMacSystemFont`, `Segoe UI`, `Roboto`)
-- **Font Sizes** - Fluid typography from 0.75rem to 3.5rem
-- **Line Height** - 1.2 for headings, 1.6 for body text
-
-## Development
-
-### Local Development
-
-Run a local server to preview the site:
+Needs [Node.js](https://nodejs.org) 22.12 or newer.
 
 ```bash
-# Using Python 3
+npm install
 npm run dev
-
-# Or manually
-python -m http.server 8000
 ```
 
-Then open `http://localhost:8000` in your browser.
+Then open http://localhost:4321. Pages update as you save.
 
-### File Organization
+`npm run build` writes the finished site to `dist/`, and `npm run preview` serves that build.
 
-- **CSS Modularization** - Styles are split into logical files for better maintainability
-- **Component-Based** - Each UI component has dedicated styles
-- **No Duplication** - Shared styles are centralized, no repeated code
+## Change it
 
-## Deployment
+| To change | Edit |
+| --- | --- |
+| A project, or add one | `src/content/projects/`, one Markdown file for each |
+| Experience | `src/data/experience.ts` |
+| Skills | `src/data/skills.ts` |
+| Contact links and the site description | `src/data/site.ts` |
+| Résumé | `public/kyle-ortzow-resume.pdf` |
+| Colors for day and night | `src/styles/global.css`, and the tints at the top of `src/scripts/chart.js` |
 
-### Deploy to Vercel
+### Adding a project
 
-#### Option 1: Vercel Dashboard (Recommended)
+Copy one of the files in `src/content/projects/`. The file name becomes the address. The front matter sets its place in the order, the tools and `marker`, which is the letter of the name the project stands on, counted from 0, and whether its label sits above or below. `src/content.config.ts` describes every field.
 
-1. Go to https://vercel.com and sign in
-2. Click "New Project"
-3. Import from GitHub: `kyleortzow-portfolio`
-4. Configuration:
-   - Framework Preset: **Other**
-   - Build Command: (leave empty)
-   - Output Directory: (leave empty)
-5. Click **Deploy**
+`live` is where people can use the project. It appears on the homepage as well as the project page. `figure` names a drawing from `src/components/figures/`. A new drawing also needs a line in `src/components/Figure.astro` and in `src/content.config.ts`.
 
-#### Option 2: Vercel CLI
+## The map
 
-```bash
-npm install -g vercel
-vercel login
-vercel
-```
+`public/chart/*.field` hold the name as a grid of heights, above and below sea level. `src/scripts/chart.frag` draws the contours from them on every frame, which is how the water moves. Visitors who ask for reduced motion get a still map, and browsers without WebGL get a flat drawing of it.
 
-### Deployment Configuration
+To redraw the name, run `tools/chart/render-name.mjs` (needs Playwright) and then `tools/chart/make-field.py` (needs NumPy, SciPy and Pillow). `tools/chart/render-og.mjs` makes the picture shown in link previews.
 
-The `vercel.json` file configures:
-- Long-term caching for CSS and assets (1 year)
-- Proper headers for static files
-- Optimal performance settings
+## Hosting
 
-## Performance
-
-- **Page Size** - Minimal HTML/CSS, no JavaScript
-- **Load Time** - Sub-2-second page loads
-- **Caching** - Aggressive caching for static assets
-- **CDN** - Vercel's global CDN for fast delivery
-
-## Browser Support
-
-- Chrome (latest)
-- Firefox (latest)
-- Safari (latest)
-- Edge (latest)
-- Mobile browsers (iOS Safari, Chrome Mobile)
-
-## License
-
-MIT License - See LICENSE file for details
-
-## Contact
-
-**Kyle Ortzow**
-- Email: kortzow@gmail.com
-- GitHub: [@KyleOrtzow1](https://github.com/KyleOrtzow1)
-- LinkedIn: [kyle-ortzow](https://www.linkedin.com/in/kyle-ortzow/)
-- Location: San Francisco, CA
-
-## Acknowledgments
-
-Built with thoughtful design and clean code.
+Vercel builds and deploys `master`. Pull requests get their own preview.

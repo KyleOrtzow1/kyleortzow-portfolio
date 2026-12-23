@@ -1,0 +1,163 @@
+---
+import Base from '../layouts/Base.astro';
+import ChartMap from '../components/ChartMap.astro';
+import ProjectSummary from '../components/ProjectSummary.astro';
+import TimeChart from '../components/TimeChart.astro';
+import ReplayButton from '../components/ReplayButton.astro';
+import Skills from '../components/Skills.astro';
+import { getProjects } from '../data/projects';
+import { otherWork } from '../data/other-work';
+
+const projects = await getProjects();
+---
+
+<Base home>
+  <ChartMap projects={projects} />
+  <div class="under">
+    <p class="intro">
+      I work in machine learning and software engineering. My projects include training language models, measuring how
+      fast they run, and building applications with them. I studied computer science at San Francisco State University,
+      class of 2026.
+    </p>
+    <div class="controls" id="chart-controls">
+      <ReplayButton id="survey" label="Survey again" />
+      <button class="quiet" type="button" id="hold">Pause motion</button>
+    </div>
+  </div>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="projects">{projects.map((project) => <ProjectSummary project={project} />)}</div>
+    <div class="other-work">
+      <h3>Other work</h3>
+      <dl>
+        {
+          otherWork.map(({ id, name, inProgress, text }) => (
+            <div id={id}>
+              <dt>
+                {name}
+                {inProgress && <span>In progress</span>}
+              </dt>
+              <dd>{text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <TimeChart />
+    <p class="note">Each bar is as long as the time it covers. Dots mark what is still going.</p>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <Skills projects={projects} />
+    <p class="agents">
+      I use coding agents for much of my programming. I plan the work, review what they write, and test it before it is
+      merged.
+    </p>
+  </section>
+</Base>
+
+<style>
+  .under {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 14px 48px;
+    padding-top: 14px;
+  }
+  .intro {
+    flex: 1 1 440px;
+    max-width: 720px;
+    font-size: 22px;
+    line-height: 1.42;
+  }
+  .controls {
+    display: flex;
+    gap: 22px;
+    align-items: start;
+  }
+  .controls[hidden] {
+    display: none;
+  }
+  .projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 430px), 1fr));
+    gap: 64px 72px;
+  }
+  .other-work {
+    margin-top: 64px;
+  }
+  .other-work h3 {
+    font-weight: 500;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+    font-size: 22px;
+  }
+  .other-work dl div {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 430px), 1fr));
+    gap: 4px 72px;
+    padding: 14px 0 20px;
+    scroll-margin-top: 24px;
+  }
+  .other-work dt span {
+    display: block;
+    color: var(--soft);
+    font-size: 16px;
+    font-weight: 400;
+  }
+  .other-work dt {
+    font-weight: 500;
+    font-size: 22px;
+  }
+  .other-work dd {
+    max-width: 580px;
+  }
+  section {
+    scroll-margin-top: 24px;
+  }
+  #projects {
+    margin-top: 60px;
+  }
+  #experience,
+  #skills {
+    margin-top: 88px;
+  }
+  h2 {
+    font-size: clamp(38px, 4vw, 52px);
+    line-height: 1.1;
+    margin-bottom: 18px;
+  }
+  .agents {
+    max-width: 680px;
+    margin-top: 28px;
+  }
+  .note {
+    color: var(--soft);
+    font-size: 16px;
+  }
+  #experience .note {
+    margin-top: 10px;
+  }
+  @media (max-width: 700px) {
+    .intro {
+      font-size: 20px;
+      flex-basis: 100%;
+    }
+    .projects {
+      gap: 52px;
+    }
+    #projects {
+      margin-top: 44px;
+    }
+    #experience,
+    #skills {
+      margin-top: 64px;
+    }
+  }
+</style>

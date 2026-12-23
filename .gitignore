@@ -1,7 +1,5 @@
 # Dependencies
 node_modules/
-package-lock.json
-yarn.lock
 
 # Environment variables
 .env
@@ -22,6 +20,7 @@ Thumbs.db
 
 # Build & Dist
 dist/
+.astro/
 build/
 *.min.js
 *.min.css
@@ -46,3 +45,4 @@ yarn-error.log*
 /.claude
 
 .vercel
+tools/chart/build/

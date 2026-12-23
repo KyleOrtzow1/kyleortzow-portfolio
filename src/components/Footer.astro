@@ -1,0 +1,41 @@
+---
+import { site } from '../data/site';
+---
+
+<footer id="contact">
+  <p class="name">{site.name}</p>
+  <address>
+    <a href={`mailto:${site.email}`}>{site.email}</a>
+    <a href={site.linkedin}>LinkedIn</a>
+    <a href={site.github}>GitHub</a>
+    <a href={site.resume}>Résumé</a>
+  </address>
+</footer>
+
+<style>
+  footer {
+    margin-top: 88px;
+    border-top: 1.5px solid var(--rule);
+    padding-top: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px 40px;
+  }
+  .name {
+    font-size: clamp(40px, 6vw, 76px);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.01em;
+  }
+  address {
+    font-style: normal;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 26px;
+  }
+  address a {
+    padding: 9px 0;
+  }
+</style>

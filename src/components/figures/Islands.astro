@@ -1,0 +1,126 @@
+---
+/** A closed, wobbly outline around the origin. */
+function coast(radius: number, seed: number) {
+  const points = Array.from({ length: 14 }, (_, i) => {
+    const angle = (i / 14) * Math.PI * 2;
+    const r = radius * (1 + 0.13 * Math.sin(angle * 2 + seed) + 0.08 * Math.sin(angle * 3 + seed * 2.3));
+    return [Math.cos(angle) * r * 1.12, Math.sin(angle) * r];
+  });
+  const next = (i: number) => points[(i + 1) % points.length];
+  const middle = (i: number) => {
+    const [a, b] = [points[i], next(i)];
+    return `${((a[0] + b[0]) / 2).toFixed(1)} ${((a[1] + b[1]) / 2).toFixed(1)}`;
+  };
+  const curves = [...points.keys()].slice(1).concat(0);
+  return `M${middle(0)}${curves.map((i) => `Q${points[i][0].toFixed(1)} ${points[i][1].toFixed(1)} ${middle(i)}`).join('')}Z`;
+}
+
+/** Small page shapes, set in rows in the middle of an island. */
+function pages(count: number) {
+  const perRow = count < 3 ? 1 : Math.min(4, Math.ceil(count / 2));
+  const rows = Math.ceil(count / perRow);
+  return Array.from({ length: count }, (_, i) => {
+    const row = Math.floor(i / perRow);
+    const inRow = Math.min(perRow, count - row * perRow);
+    const x = ((i % perRow) - (inRow - 1) / 2) * 15 - 5;
+    const y = (row - (rows - 1) / 2) * 20 - 7;
+    return `M${x} ${y}h10v14h-10z`;
+  });
+}
+
+// Example topics. Each one names a real paper on arXiv.
+const islands = [
+  { x: 92, y: 82, radius: 38, seed: 1, papers: 4, topic: 'Graph networks', title: 'Graph Attention Networks' },
+  { x: 262, y: 166, radius: 46, seed: 2.4, papers: 7, topic: 'Reinforcement learning', title: 'Proximal Policy Optimization Algorithms' },
+  { x: 400, y: 64, radius: 31, seed: 4, papers: 3, topic: 'Diffusion', title: 'Denoising Diffusion Probabilistic Models' },
+  { x: 545, y: 150, radius: 48, seed: 5.2, papers: 8, topic: 'Transformers', title: 'Attention Is All You Need' },
+  { x: 92, y: 206, radius: 20, seed: 0.4, papers: 1, topic: 'Scaling', title: 'Scaling Laws for Neural Language Models' },
+];
+---
+
+<div class="figure" id="islands">
+  <svg viewBox="0 0 640 250" role="img" aria-label="Five islands, one for each topic, holding the papers saved about it">
+    {
+      islands.map(({ x, y, radius, seed, papers, topic, title }) => (
+        <g class="island" data-text={`${topic}: “${title}”${papers > 1 ? ` and ${papers - 1} more` : ''}`} transform={`translate(${x} ${y})`}>
+          <path class="depth far" d={coast(radius * 1.62, seed)} opacity=".45" />
+          <path class="depth mid" d={coast(radius * 1.4, seed)} opacity=".7" />
+          <path class="depth near" d={coast(radius * 1.19, seed)} />
+          <path class="land" d={coast(radius, seed)} />
+          {pages(papers).map((d) => <path class="page" d={d} />)}
+          <path class="reach" d={coast(radius * 1.62, seed)} />
+        </g>
+      ))
+    }
+  </svg>
+  <div class="caption"><span data-caption>A made-up library</span></div>
+</div>
+
+<script>
+  const figure = document.getElementById('islands')!;
+  const islands = [...figure.querySelectorAll<SVGGElement>('.island')];
+  const caption = figure.querySelector('[data-caption]')!;
+
+  const usual = caption.textContent;
+
+  const show = (island?: SVGGElement) => {
+    islands.forEach((other) => other.classList.toggle('on', other === island));
+    caption.textContent = island?.dataset.text ?? usual;
+  };
+  // Only the still, invisible outline listens, so a moving coastline can't slip out from under the pointer.
+  for (const island of islands) {
+    const reach = island.querySelector('.reach')!;
+    reach.addEventListener('pointerenter', () => show(island));
+    reach.addEventListener('pointerleave', () => show());
+  }
+</script>
+
+<style>
+  path {
+    transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), fill 0.5s;
+  }
+  .island path {
+    pointer-events: none;
+  }
+  .island .reach {
+    fill: transparent;
+    pointer-events: all;
+  }
+  .depth {
+    fill: none;
+    stroke: var(--sea);
+    stroke-width: 1.2;
+  }
+  .land {
+    fill: var(--land);
+    stroke: var(--ink);
+    stroke-width: 1.3;
+  }
+  .page {
+    fill: var(--open);
+    stroke: var(--ink);
+    stroke-width: 1.2;
+  }
+  :root[data-chart='night'] .land,
+  :root[data-chart='night'] .page {
+    stroke: var(--bg);
+  }
+  .on .near {
+    transform: scale(1.1);
+  }
+  .on .mid {
+    transform: scale(1.17);
+  }
+  .on .far {
+    transform: scale(1.25);
+  }
+  .on .page {
+    fill: var(--red);
+  }
+  /* The longest topic takes two lines on a phone, so the space is kept for it. */
+  @media (max-width: 700px) {
+    .caption {
+      min-height: 48px;
+    }
+  }
+</style>

@@ -1,0 +1,139 @@
+---
+import ReplayButton from '../ReplayButton.astro';
+
+// Assignments leave their courses on the left and land in one list, ordered by due date. The data is made up.
+const courses = ['Biology', 'History', 'Statistics', 'Writing'];
+const assignments = [
+  { name: 'Essay outline', due: 'Mon 2', course: 3 },
+  { name: 'Problem set 4', due: 'Tue 3', course: 2 },
+  { name: 'Cell lab report', due: 'Thu 5', course: 0 },
+  { name: 'Reading notes', due: 'Fri 6', course: 1 },
+  { name: 'Problem set 5', due: 'Tue 10', course: 2 },
+  { name: 'Map quiz', due: 'Wed 11', course: 1 },
+  { name: 'Essay draft', due: 'Fri 13', course: 3 },
+  { name: 'Enzyme quiz', due: 'Mon 16', course: 0 },
+];
+const FROM = 116;
+const TO = 326;
+
+const rows = assignments.map((a, i) => {
+  const earlier = assignments.slice(0, i).filter((b) => b.course === a.course).length;
+  const from = 42 + a.course * 58 + earlier * 20;
+  const to = 38 + i * 28;
+  return { ...a, from, to, d: `M${FROM} ${from}C230 ${from} 220 ${to} ${TO} ${to}` };
+});
+---
+
+<div class="figure" id="sorted-list">
+  <svg
+    viewBox="0 -8 640 262"
+    role="img"
+    aria-label="Assignments from four Canvas courses, each joined by a line to its place in one Notion list ordered by due date"
+  >
+    <text class="small" x="0" y="8">Canvas, by course</text>
+    <text class="small" x={TO + 18} y="8">Notion, by due date</text>
+    {courses.map((name, i) => <text class="name" x="0" y={58 + i * 58}>{name}</text>)}
+    {
+      rows.map((r, i) => (
+        <g class="row" style={`--i: ${i}`} data-text={`From ${courses[r.course]}, due ${r.due}`}>
+          <rect x={TO - 8} y={r.to - 14} width={648 - TO} height="28" />
+          <path class="line" d={r.d} pathLength="1" />
+          <circle cx={FROM} cy={r.from} r="5" />
+          <g class="landed">
+            <circle cx={TO} cy={r.to} r="5" />
+            <text class="name" x={TO + 18} y={r.to + 5.5}>{r.name}</text>
+            <text class="small" x="640" y={r.to + 5.5} text-anchor="end">{r.due}</text>
+          </g>
+          <path class="rule" d={`M${TO + 18} ${r.to + 14}H640`} />
+        </g>
+      ))
+    }
+  </svg>
+  <div class="caption">
+    <span data-caption>A made-up example</span>
+    <ReplayButton label="Sync again" />
+  </div>
+</div>
+
+<script>
+  import { isStill, whenSeen } from '../../scripts/motion.js';
+
+  const figure = document.getElementById('sorted-list')!;
+  const svg = figure.querySelector('svg')!;
+  const caption = figure.querySelector('[data-caption]')!;
+  const usual = caption.textContent;
+
+  function sync() {
+    svg.classList.remove('syncing');
+    svg.getBoundingClientRect(); // Restarts the animation.
+    svg.classList.add('syncing');
+  }
+  whenSeen(svg, () => isStill() || sync());
+  figure.querySelector('button')!.addEventListener('click', sync);
+
+  const rows = [...figure.querySelectorAll<SVGGElement>('.row')];
+  const pick = (row?: SVGGElement) => {
+    rows.forEach((r) => r.classList.toggle('on', r === row));
+    caption.textContent = row?.dataset.text ?? usual;
+  };
+  for (const row of rows) {
+    row.addEventListener('pointerenter', () => pick(row));
+    row.addEventListener('pointerleave', () => pick());
+  }
+</script>
+
+<style>
+  .figure .name {
+    font-size: 16.5px;
+    font-weight: 400;
+    transition: fill 0.2s;
+  }
+  rect {
+    fill: transparent;
+  }
+  .line {
+    fill: none;
+    stroke: var(--sea);
+    stroke-width: 2;
+    transition: stroke 0.2s;
+  }
+  circle {
+    fill: var(--sea);
+    transition: fill 0.2s;
+  }
+  .rule {
+    stroke: var(--rule);
+    stroke-opacity: 0.35;
+    pointer-events: none;
+  }
+  .row.on .line {
+    stroke: var(--red);
+    stroke-width: 2.8;
+  }
+  .row.on circle,
+  .row.on .name {
+    fill: var(--red);
+  }
+  .syncing .line {
+    stroke-dasharray: 1;
+    animation: draw 0.9s calc(var(--i) * 0.16s) ease-in-out backwards;
+  }
+  .syncing .landed {
+    animation: land 0.35s calc(var(--i) * 0.16s + 0.75s) ease-out backwards;
+  }
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+  @keyframes land {
+    from {
+      opacity: 0;
+    }
+  }
+  @media (max-width: 700px) {
+    .figure .name {
+      font-size: 22px;
+    }
+  }
+</style>

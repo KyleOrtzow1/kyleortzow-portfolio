@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<rect width="64" height="64" rx="8" fill="#c3dcdf"/>
+<g transform="translate(13.20 49.00) scale(0.04857 -0.04857)" stroke-linejoin="round">
+<path d="M74 700V0H249V700ZM487 700 200 367 495 0H700L401 372L685 700Z" fill="#a6c9cf" stroke="#a6c9cf" stroke-width="371"/>
+<path d="M74 700V0H249V700ZM487 700 200 367 495 0H700L401 372L685 700Z" fill="#7fb0b9" stroke="#7fb0b9" stroke-width="206"/>
+<path d="M74 700V0H249V700ZM487 700 200 367 495 0H700L401 372L685 700Z" fill="#fcf8e2" stroke="#17323c" stroke-width="62"/>
+</g>
+</svg>
