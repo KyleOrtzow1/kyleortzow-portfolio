@@ -1,5 +1,5 @@
 // One switch for all motion on the site. It starts from the visitor's system setting,
-// and remembers a choice made with the "Hold still" button.
+// and remembers a choice made with the "Pause motion" button.
 const KEY = 'atlas-motion';
 const query = matchMedia('(prefers-reduced-motion: reduce)');
 const listeners = new Set();

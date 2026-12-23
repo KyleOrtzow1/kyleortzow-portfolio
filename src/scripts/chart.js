@@ -198,6 +198,7 @@ const startRipple = (x, y) => {
 };
 
 map.addEventListener('pointermove', (event) => {
+  if (isStill()) return;
   const [x, y] = toMap(event);
   if (pointerTarget[2] === 0) {
     pointer[0] = x;
@@ -222,7 +223,7 @@ for (const place of map.querySelectorAll('.place')) {
 const again = document.getElementById('survey');
 const hold = document.getElementById('hold');
 const syncHold = () => {
-  hold.textContent = isStill() ? 'Let it move' : 'Hold still';
+  hold.textContent = isStill() ? 'Resume motion' : 'Pause motion';
 };
 again.addEventListener('click', () => {
   if (isStill()) setStill(false);
@@ -232,6 +233,9 @@ again.addEventListener('click', () => {
 hold.addEventListener('click', () => setStill(!isStill()));
 onStillChange(() => {
   syncHold();
+  // A paused map also lets go of the pointer and of any ripple under way.
+  pointerTarget[2] = 0;
+  ripple = [0, 0, -99];
   last = now();
   wake();
 });
