@@ -5,7 +5,7 @@ year: 2025
 note: homework, filed by itself
 summary: A Chrome extension that copies Canvas assignments into Notion every thirty minutes.
 key: One mark for each sync in a day.
-marker: { letter: 2, side: top }
+marker: { letter: 1, side: top }
 figure: sync-dial
 tools: [JavaScript, Chrome extensions, Canvas API, Notion API, Web Crypto]
 live: { label: Get it on the Chrome Web Store, href: 'https://chromewebstore.google.com/detail/canvas-notion-assignment/jfpfjddboheaahanhfllobpkpelhgomm' }
@@ -28,4 +28,4 @@ The extension depends on two services it doesn't control, so most of the work we
 
 Access keys are encrypted with AES-GCM before they are stored, and they stay on the student's own computer.
 
-It is published in the Chrome Web Store.
+It is published in the Chrome Web Store and has more than 100 users.

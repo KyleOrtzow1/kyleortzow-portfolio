@@ -44,7 +44,7 @@ export const roles: Role[] = [
     place: 'Fastly',
     from: [2026, 5],
     to: [2026, 8],
-    text: 'On the anti-abuse, automation and fraud team, I compared two ways of fingerprinting encrypted traffic to spot bots, using Python, BigQuery and PySpark.',
+    text: 'I worked on bot detection for the anti-abuse team. I compared two ways of fingerprinting encrypted traffic, and built a data pipeline in Python with BigQuery and BigFrames.',
     kind: 'work',
   },
 ];

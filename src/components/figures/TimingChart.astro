@@ -1,0 +1,107 @@
+---
+// Predicted against measured time to write one token, for every setup in the study.
+// Each row: model size, number format, GPUs, batch size, prompt tokens, predicted ms, measured ms.
+import timings from '../../data/inference-timings.json';
+
+type Row = [string, string, number, number, number, number, number];
+
+const X = { from: 0.4, to: 60, left: 74, right: 620 };
+const Y = { from: 2, to: 110, bottom: 262, top: 12 };
+const scale = (v: number, from: number, to: number, a: number, b: number) =>
+  a + (Math.log(v / from) / Math.log(to / from)) * (b - a);
+const x = (ms: number) => scale(ms, X.from, X.to, X.left, X.right);
+const y = (ms: number) => scale(ms, Y.from, Y.to, Y.bottom, Y.top);
+
+const describe = ([model, format, gpus, batch, , predicted, measured]: Row) =>
+  `Qwen3-${model}, ${format}, ${gpus} GPU${gpus > 1 ? 's' : ''}, ${batch} at once: ${measured.toFixed(1)} ms, predicted ${predicted.toFixed(1)}`;
+
+const dots = (timings as Row[])
+  .map((row) => ({ cx: x(row[5]).toFixed(1), cy: y(row[6]).toFixed(1), four: row[2] === 4, text: describe(row) }))
+  .sort((a, b) => Number(a.four) - Number(b.four));
+---
+
+<div class="figure" id="timing-chart">
+  <svg
+    viewBox="0 0 640 318"
+    role="img"
+    aria-label="Measured against predicted time to write one token in 489 setups. Every setup took longer than predicted, and the gap is widest for the fastest ones."
+  >
+    {
+      [1, 10].map((t) => (
+        <g>
+          <path class="grid" d={`M${x(t)} ${Y.top}V${Y.bottom}`} />
+          <text class="small" x={x(t)} y="282" text-anchor="middle">{t} ms</text>
+        </g>
+      ))
+    }
+    {
+      [10, 100].map((t) => (
+        <g>
+          <path class="grid" d={`M${X.left} ${y(t)}H${X.right}`} />
+          <text class="small" x={X.left - 10} y={y(t) + 5} text-anchor="end">{t} ms</text>
+        </g>
+      ))
+    }
+    <path class="exact" d={`M${x(Y.from)} ${Y.bottom}L${x(X.to)} ${y(X.to)}`}></path>
+    {dots.map((d) => <circle class:list={['dot', { four: d.four }]} cx={d.cx} cy={d.cy} r="4" data-text={d.text} />)}
+    <text class="small" x={X.right} y="308" text-anchor="end">Predicted time for each token</text>
+    <text class="small" x={X.left + 10} y={Y.top + 24}>Measured</text>
+  </svg>
+  <div class="caption"><span data-caption>Every setup took longer than predicted</span></div>
+</div>
+
+<script>
+  const figure = document.getElementById('timing-chart')!;
+  const svg = figure.querySelector('svg')!;
+  const caption = figure.querySelector('[data-caption]')!;
+  const usual = caption.textContent;
+  const dots = [...figure.querySelectorAll<SVGCircleElement>('.dot')];
+  const points = dots.map((d) => [d.cx.baseVal.value, d.cy.baseVal.value]);
+  let current: Element | undefined;
+
+  const pick = (dot?: SVGCircleElement) => {
+    if (dot === current) return;
+    current?.classList.remove('on');
+    dot?.classList.add('on');
+    current = dot;
+    caption.textContent = dot?.dataset.text ?? usual;
+  };
+
+  // The dots are small, so the nearest one to the pointer is chosen.
+  const nearest = (event: PointerEvent) => {
+    const at = new DOMPoint(event.clientX, event.clientY).matrixTransform(svg.getScreenCTM()!.inverse());
+    let best = -1;
+    let distance = 24 ** 2;
+    points.forEach(([x, y], i) => {
+      const d = (x - at.x) ** 2 + (y - at.y) ** 2;
+      if (d < distance) [best, distance] = [i, d];
+    });
+    pick(dots[best]);
+  };
+  svg.addEventListener('pointermove', nearest);
+  svg.addEventListener('pointerdown', nearest);
+  svg.addEventListener('pointerleave', () => pick());
+</script>
+
+<style>
+  .grid {
+    stroke: var(--sea);
+    opacity: 0.5;
+  }
+  .exact {
+    stroke: var(--ink);
+    stroke-width: 1.5;
+  }
+  .dot {
+    fill: var(--sea);
+    stroke: var(--bg);
+    stroke-width: 0.8;
+  }
+  .dot.four {
+    fill: var(--red);
+  }
+  .dot.on {
+    stroke: var(--ink);
+    stroke-width: 3;
+  }
+</style>

@@ -14,7 +14,7 @@ await page.addStyleTag({
   content: `
     header, .under, section, footer, .place { display: none !important; }
     body { padding: 40px 40px 0; }
-    main::after { content: 'Software engineer, San Francisco'; display: block; margin-top: 18px; font-size: 32px; }
+    main::after { content: 'Machine learning and software engineering, San Francisco'; display: block; margin-top: 18px; font-size: 32px; }
   `,
 });
 await page.waitForTimeout(300);

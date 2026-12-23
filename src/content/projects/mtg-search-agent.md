@@ -1,10 +1,10 @@
 ---
 title: Oracle Search
-order: 2
+order: 4
 year: 2025
 note: a search that corrects itself
 summary: Describe the Magic card you want in plain English. The system searches, judges its own results, and decides whether to try again.
-marker: { letter: 4, side: bottom }
+marker: { letter: 5, side: bottom }
 figure: search-loop
 tools: [Python, TypeScript, FastAPI, React, PostgreSQL, Docker, Azure, OpenAI API, WebSockets]
 live: { label: Try Oracle Search, href: 'https://brave-smoke-026065510.7.azurestaticapps.net/' }

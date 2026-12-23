@@ -1,10 +1,10 @@
 ---
 title: PaperScout
-order: 4
+order: 5
 year: 2026
 note: a research assistant
 summary: A research assistant that finds and summarizes arXiv papers. Every reader gets a private library, with nothing shared between them.
-marker: { letter: 8, side: bottom }
+marker: { letter: 8, side: top }
 figure: islands
 tools: [TypeScript, React, Cloudflare Workers, Durable Objects, SQLite, Workers AI]
 live: { label: Try PaperScout, href: 'https://cf_ai_paperscout.kyleortzow.workers.dev/' }

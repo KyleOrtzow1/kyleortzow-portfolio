@@ -12,7 +12,7 @@ interface Props {
 }
 
 const { title, description = site.description, home = false } = Astro.props;
-const fullTitle = title ? `${title} | ${site.name}` : `${site.name}, software engineer`;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name}, machine learning and software engineering`;
 const url = new URL(Astro.url.pathname, Astro.site);
 ---
 

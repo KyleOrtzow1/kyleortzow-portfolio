@@ -1,8 +1,8 @@
 export const site = {
   name: 'Kyle Ortzow',
-  role: 'Software engineer, San Francisco',
+  role: 'Machine learning and software engineering, San Francisco',
   description:
-    'Kyle Ortzow is a software engineer in San Francisco who builds software that reads, searches and decides. An atlas of projects.',
+    'Kyle Ortzow works in machine learning and software engineering in San Francisco. Projects, experience and skills.',
   email: 'kortzow@gmail.com',
   resume: '/kyle-ortzow-resume.pdf',
   github: 'https://github.com/KyleOrtzow1',

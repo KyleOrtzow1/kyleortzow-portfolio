@@ -26,6 +26,7 @@ const places = projects.map(({ id, data }) => {
     x,
     y,
     title: data.title,
+    short: data.short ?? data.title,
     note: data.note,
     left: `${(x / w) * 100}%`,
     markerTop: `${(y / h) * 100}%`,
@@ -47,7 +48,8 @@ const places = projects.map(({ id, data }) => {
           <span class="line" style={{ left: p.left, top: p.lineTop, height: p.lineHeight }} />
           <span class="marker" style={{ left: p.left, top: p.markerTop }} />
           <span class="label" style={{ left: p.left, top: p.labelTop }}>
-            <b>{p.title}</b>
+            <b class="full">{p.title}</b>
+            <b class="short">{p.short}</b>
             <span class="note">{p.note}</span>
           </span>
         </a>
@@ -139,6 +141,9 @@ const places = projects.map(({ id, data }) => {
     text-underline-offset: 6px;
     transition: color 0.35s, text-decoration-color 0.35s;
   }
+  .label .short {
+    display: none;
+  }
   .note {
     display: block;
   }
@@ -176,6 +181,12 @@ const places = projects.map(({ id, data }) => {
     }
     .label b {
       font-size: 18px;
+    }
+    .label .full {
+      display: none;
+    }
+    .label .short {
+      display: block;
     }
   }
   /* On a phone the name takes two lines, and the projects follow directly below. */

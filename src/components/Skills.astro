@@ -1,0 +1,80 @@
+---
+// Each skill, with the projects and jobs where it was used.
+import type { CollectionEntry } from 'astro:content';
+import { projectUrl } from '../data/projects';
+import { skillGroups } from '../data/skills';
+
+interface Props {
+  projects: CollectionEntry<'projects'>[];
+}
+
+const { projects } = Astro.props;
+
+function link(place: { project: string } | { job: string }) {
+  if ('job' in place) return { href: '#experience', title: place.job };
+  const project = projects.find((p) => p.id === place.project);
+  if (!project) throw new Error(`skills.ts names a project that doesn't exist: ${place.project}`);
+  return { href: projectUrl(project.id), title: project.data.short ?? project.data.title };
+}
+---
+
+<div class="groups">
+  {
+    skillGroups.map((group) => (
+      <section>
+        <h3>{group.name}</h3>
+        <dl>
+          {group.skills.map((skill) => (
+            <div>
+              <dt>{skill.name}</dt>
+              <dd>
+                {skill.places.map(link).map((l) => (
+                  <a href={l.href}>{l.title}</a>
+                ))}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    ))
+  }
+</div>
+
+<style>
+  .groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 430px), 1fr));
+    gap: 40px 72px;
+  }
+  h3 {
+    font-size: 22px;
+    font-weight: 500;
+    padding-bottom: 8px;
+    border-bottom: 1.5px solid var(--rule);
+  }
+  dl {
+    margin: 0;
+  }
+  dl div {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 20px;
+    border-bottom: 1px solid var(--sea);
+    padding: 7px 0;
+  }
+  dd {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0 18px;
+    text-align: right;
+  }
+  a {
+    color: var(--soft);
+    text-decoration-color: var(--sea);
+  }
+  a:hover {
+    color: var(--red);
+  }
+</style>

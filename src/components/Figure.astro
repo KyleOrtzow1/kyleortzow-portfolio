@@ -3,9 +3,12 @@ import SearchLoop from './figures/SearchLoop.astro';
 import CardDots from './figures/CardDots.astro';
 import Islands from './figures/Islands.astro';
 import SyncDial from './figures/SyncDial.astro';
+import TimingChart from './figures/TimingChart.astro';
+import Redaction from './figures/Redaction.astro';
+import type { CollectionEntry } from 'astro:content';
 
 interface Props {
-  name: 'search-loop' | 'card-dots' | 'islands' | 'sync-dial';
+  name: CollectionEntry<'projects'>['data']['figure'];
 }
 
 const { name } = Astro.props;
@@ -15,3 +18,5 @@ const { name } = Astro.props;
 {name === 'card-dots' && <CardDots />}
 {name === 'islands' && <Islands />}
 {name === 'sync-dial' && <SyncDial />}
+{name === 'timing-chart' && <TimingChart />}
+{name === 'redaction' && <Redaction />}

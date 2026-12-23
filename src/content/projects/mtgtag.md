@@ -1,11 +1,11 @@
 ---
 title: MTGTag
-order: 3
+order: 6
 year: 2025
 note: reads 33,424 Magic cards
 summary: A model that reads a Magic card and says what it does.
 key: Each dot is 100 cards. The red ones I labeled by hand.
-marker: { letter: 6, side: top }
+marker: { letter: 9, side: bottom }
 figure: card-dots
 tools: [Python, PyTorch, Transformers, scikit-learn, Pandas]
 links:
