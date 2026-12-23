@@ -22,6 +22,7 @@ export const skillGroups: { name: string; skills: Skill[] }[] = [
     skills: [
       { name: 'Fine-tuning language models', places: [pii, mtgtag] },
       { name: 'Model evaluation and tuning', places: [pii, mtgtag] },
+      { name: 'Bot detection models', places: [fastly] },
       { name: 'Quantization', places: [perlmutter] },
       { name: 'PyTorch and Transformers', places: [pii, mtgtag] },
     ],

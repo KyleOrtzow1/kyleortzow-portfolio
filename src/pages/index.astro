@@ -5,6 +5,7 @@ import ProjectSummary from '../components/ProjectSummary.astro';
 import TimeChart from '../components/TimeChart.astro';
 import Skills from '../components/Skills.astro';
 import { getProjects } from '../data/projects';
+import { inProgress } from '../data/in-progress';
 
 const projects = await getProjects();
 ---
@@ -26,6 +27,19 @@ const projects = await getProjects();
   <section id="projects">
     <h2>Projects</h2>
     <div class="projects">{projects.map((project) => <ProjectSummary project={project} />)}</div>
+    <div class="in-progress">
+      <h3>In progress</h3>
+      <dl>
+        {
+          inProgress.map(({ name, text }) => (
+            <div>
+              <dt>{name}</dt>
+              <dd>{text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
   </section>
 
   <section id="experience">
@@ -70,6 +84,28 @@ const projects = await getProjects();
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 430px), 1fr));
     gap: 64px 72px;
+  }
+  .in-progress {
+    margin-top: 64px;
+  }
+  .in-progress h3 {
+    font-weight: 500;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+    font-size: 22px;
+  }
+  .in-progress dl div {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 430px), 1fr));
+    gap: 4px 72px;
+    padding-top: 14px;
+  }
+  .in-progress dt {
+    font-weight: 500;
+    font-size: 22px;
+  }
+  .in-progress dd {
+    max-width: 580px;
   }
   section {
     scroll-margin-top: 24px;
