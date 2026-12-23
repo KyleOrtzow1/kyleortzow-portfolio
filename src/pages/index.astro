@@ -1,0 +1,104 @@
+---
+import Base from '../layouts/Base.astro';
+import ChartMap from '../components/ChartMap.astro';
+import Plate from '../components/Plate.astro';
+import TimeChart from '../components/TimeChart.astro';
+import ToolIndex from '../components/ToolIndex.astro';
+import { getProjects } from '../data/projects';
+
+const projects = await getProjects();
+---
+
+<Base home>
+  <ChartMap projects={projects} />
+  <div class="under">
+    <p class="intro">
+      An atlas of things I have built. I work on software that reads, searches and decides, and I like to measure how
+      well it does. Computer science at San Francisco State, class of 2026.
+    </p>
+    <div class="controls" id="chart-controls">
+      <button class="quiet" type="button" id="survey">Survey again</button>
+      <button class="quiet" type="button" id="hold">Hold still</button>
+    </div>
+  </div>
+
+  <section class="plates" id="work" aria-label="Work">
+    {projects.map((project) => <Plate project={project} />)}
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <TimeChart />
+    <p class="note">Each bar is as long as the time it covers. Dots mark what is still going.</p>
+  </section>
+
+  <section id="index">
+    <h2>Index of tools</h2>
+    <p class="note">The numbers are plates.</p>
+    <ToolIndex projects={projects} />
+  </section>
+</Base>
+
+<style>
+  .under {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 14px 48px;
+    padding-top: 14px;
+  }
+  .intro {
+    flex: 1 1 440px;
+    max-width: 720px;
+    font-size: 22px;
+    line-height: 1.42;
+  }
+  .controls {
+    display: flex;
+    gap: 22px;
+    align-items: start;
+  }
+  .controls[hidden] {
+    display: none;
+  }
+  .plates {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 430px), 1fr));
+    gap: 64px 72px;
+    margin-top: 60px;
+  }
+  section {
+    scroll-margin-top: 24px;
+  }
+  #experience,
+  #index {
+    margin-top: 88px;
+  }
+  #experience h2 {
+    margin-bottom: 16px;
+  }
+  .note {
+    color: var(--soft);
+    font-size: 16px;
+  }
+  #experience .note {
+    margin-top: 10px;
+  }
+  #index .note {
+    margin-bottom: 12px;
+  }
+  @media (max-width: 700px) {
+    .intro {
+      font-size: 20px;
+      flex-basis: 100%;
+    }
+    .plates {
+      gap: 52px;
+      margin-top: 40px;
+    }
+    #experience,
+    #index {
+      margin-top: 64px;
+    }
+  }
+</style>

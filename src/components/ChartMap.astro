@@ -1,0 +1,193 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import chart from '../data/chart.json';
+import { site } from '../data/site';
+
+interface Props {
+  projects: CollectionEntry<'projects'>[];
+}
+
+const { projects } = Astro.props;
+const { w, h, sites } = chart.wide;
+
+// Labels stand on two lines, above and below the name.
+const LABEL_Y = { top: 52, bottom: 518 };
+const MARKER_RADIUS = 7;
+
+const places = projects.map(({ id, data }) => {
+  const { letter, side } = data.marker;
+  const [x, y] = sites[letter][side];
+  const labelY = LABEL_Y[side];
+  const from = side === 'top' ? labelY : y + MARKER_RADIUS;
+  const to = side === 'top' ? y - MARKER_RADIUS : labelY;
+  return {
+    id,
+    side,
+    x,
+    y,
+    title: data.title,
+    note: data.note,
+    left: `${(x / w) * 100}%`,
+    markerTop: `${(y / h) * 100}%`,
+    labelTop: `${(labelY / h) * 100}%`,
+    lineTop: `${(from / h) * 100}%`,
+    lineHeight: `${((to - from) / h) * 100}%`,
+  };
+});
+---
+
+<div class="frame">
+  <div class="map" id="map">
+    <h1 class="sr-only">{site.name}</h1>
+    <canvas aria-hidden="true"></canvas>
+    <noscript><p class="fallback">{site.name}</p></noscript>
+    {
+      places.map((p) => (
+        <a class={`place ${p.side}`} href={`#${p.id}`} data-x={p.x} data-y={p.y}>
+          <span class="line" style={{ left: p.left, top: p.lineTop, height: p.lineHeight }} />
+          <span class="marker" style={{ left: p.left, top: p.markerTop }} />
+          <span class="label" style={{ left: p.left, top: p.labelTop }}>
+            <b>{p.title}</b>
+            <span class="note">{p.note}</span>
+          </span>
+        </a>
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  import '../scripts/chart.js';
+</script>
+
+<style>
+  .frame {
+    border: 1.5px solid var(--rule);
+    padding: 7px;
+    transition: border-color 0.9s;
+  }
+  .map {
+    position: relative;
+    aspect-ratio: 1360 / 570;
+    border: 1px solid var(--rule);
+    overflow: hidden;
+    background: var(--water);
+  }
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .map :global(.fallback) {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: clamp(56px, 15vw, 210px);
+    font-weight: 500;
+    line-height: 1;
+    text-align: center;
+  }
+
+  /* The marker and the label are the link's targets. Both are placed against the map. */
+  .place {
+    --gap: 32px;
+    outline: none;
+  }
+  .place:hover {
+    color: inherit;
+  }
+  .marker {
+    position: absolute;
+    z-index: 2;
+    width: 44px;
+    height: 44px;
+    margin: -22px;
+  }
+  .marker::after {
+    content: '';
+    position: absolute;
+    inset: 15.5px;
+    border-radius: 50%;
+    background: var(--open);
+    border: 2px solid var(--ink);
+    transition: transform 0.35s, background-color 0.35s;
+  }
+  .line {
+    position: absolute;
+    width: 1px;
+    background: var(--ink);
+    transition: background-color 0.35s;
+  }
+  .label {
+    position: absolute;
+    z-index: 2;
+    padding: 6px 10px;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    white-space: nowrap;
+    font-size: 16px;
+    line-height: 1.25;
+  }
+  .label b {
+    display: block;
+    font-weight: 500;
+    font-size: 20px;
+    text-decoration: underline transparent 1px;
+    text-underline-offset: 6px;
+    transition: color 0.35s, text-decoration-color 0.35s;
+  }
+  .note {
+    display: block;
+  }
+  /* The leader line stops short of the label, whatever height the label has. */
+  .top .line {
+    clip-path: inset(var(--gap) 0 0 0);
+  }
+  .bottom .line {
+    clip-path: inset(0 0 var(--gap) 0);
+  }
+  .place:hover .marker::after,
+  .place:focus-visible .marker::after {
+    transform: scale(1.35);
+    background: var(--red);
+  }
+  .place:hover .line,
+  .place:focus-visible .line {
+    background: var(--red);
+  }
+  .place:hover b,
+  .place:focus-visible b {
+    color: var(--red);
+    text-decoration-color: currentColor;
+  }
+  .place:focus-visible .label {
+    outline: 2px solid var(--red);
+  }
+
+  @media (max-width: 1000px) {
+    .place {
+      --gap: 19px;
+    }
+    .note {
+      display: none;
+    }
+    .label b {
+      font-size: 18px;
+    }
+  }
+  /* On a phone the name takes two lines, and the plates follow directly below. */
+  @media (max-width: 700px) {
+    .frame {
+      padding: 4px;
+    }
+    .map {
+      aspect-ratio: 720 / 700;
+    }
+    .place {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,115 @@
+---
+/** A closed, wobbly outline around the origin. */
+function coast(radius: number, seed: number) {
+  const points = Array.from({ length: 14 }, (_, i) => {
+    const angle = (i / 14) * Math.PI * 2;
+    const r = radius * (1 + 0.13 * Math.sin(angle * 2 + seed) + 0.08 * Math.sin(angle * 3 + seed * 2.3));
+    return [Math.cos(angle) * r * 1.12, Math.sin(angle) * r];
+  });
+  const next = (i: number) => points[(i + 1) % points.length];
+  const middle = (i: number) => {
+    const [a, b] = [points[i], next(i)];
+    return `${((a[0] + b[0]) / 2).toFixed(1)} ${((a[1] + b[1]) / 2).toFixed(1)}`;
+  };
+  const curves = [...points.keys()].slice(1).concat(0);
+  return `M${middle(0)}${curves.map((i) => `Q${points[i][0].toFixed(1)} ${points[i][1].toFixed(1)} ${middle(i)}`).join('')}Z`;
+}
+
+/** Small page shapes, set in rows in the middle of an island. */
+function pages(count: number) {
+  const perRow = count < 3 ? 1 : Math.min(4, Math.ceil(count / 2));
+  const rows = Math.ceil(count / perRow);
+  return Array.from({ length: count }, (_, i) => {
+    const row = Math.floor(i / perRow);
+    const inRow = Math.min(perRow, count - row * perRow);
+    const x = ((i % perRow) - (inRow - 1) / 2) * 15 - 5;
+    const y = (row - (rows - 1) / 2) * 20 - 7;
+    return `M${x} ${y}h10v14h-10z`;
+  });
+}
+
+const islands = [
+  { x: 92, y: 82, radius: 38, seed: 1, papers: 4 },
+  { x: 262, y: 166, radius: 46, seed: 2.4, papers: 7 },
+  { x: 400, y: 64, radius: 31, seed: 4, papers: 3 },
+  { x: 545, y: 150, radius: 48, seed: 5.2, papers: 8 },
+  { x: 92, y: 206, radius: 20, seed: 0.4, papers: 1 },
+];
+---
+
+<div class="figure" id="islands">
+  <svg viewBox="0 0 640 250" role="img" aria-label="Five separate islands, each holding one reader’s papers">
+    {
+      islands.map(({ x, y, radius, seed, papers }) => (
+        <g class="island" data-papers={papers} transform={`translate(${x} ${y})`}>
+          <path class="depth far" d={coast(radius * 1.62, seed)} opacity=".45" />
+          <path class="depth mid" d={coast(radius * 1.4, seed)} opacity=".7" />
+          <path class="depth near" d={coast(radius * 1.19, seed)} />
+          <path class="land" d={coast(radius, seed)} />
+          {pages(papers).map((d) => <path class="page" d={d} />)}
+        </g>
+      ))
+    }
+  </svg>
+  <div class="caption"><span data-caption>Each island is one reader</span></div>
+</div>
+
+<script>
+  const figure = document.getElementById('islands')!;
+  const islands = [...figure.querySelectorAll<SVGGElement>('.island')];
+  const caption = figure.querySelector('[data-caption]')!;
+
+  for (const island of islands) {
+    const papers = Number(island.dataset.papers);
+    const show = () => {
+      islands.forEach((other) => other.classList.toggle('on', other === island));
+      caption.textContent =
+        papers === 1
+          ? 'An example reader with 1 saved paper. No one else can see it.'
+          : `An example reader with ${papers} saved papers. No one else can see them.`;
+    };
+    island.addEventListener('pointerenter', show);
+    island.addEventListener('click', show);
+    island.addEventListener('pointerleave', () => {
+      island.classList.remove('on');
+      caption.textContent = 'Each island is one reader';
+    });
+  }
+</script>
+
+<style>
+  path {
+    transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), fill 0.5s;
+  }
+  .depth {
+    fill: none;
+    stroke: var(--sea);
+    stroke-width: 1.2;
+  }
+  .land {
+    fill: var(--land);
+    stroke: var(--ink);
+    stroke-width: 1.3;
+  }
+  .page {
+    fill: var(--open);
+    stroke: var(--ink);
+    stroke-width: 1.2;
+  }
+  :root[data-chart='night'] .land,
+  :root[data-chart='night'] .page {
+    stroke: var(--bg);
+  }
+  .on .near {
+    transform: scale(1.1);
+  }
+  .on .mid {
+    transform: scale(1.17);
+  }
+  .on .far {
+    transform: scale(1.25);
+  }
+  .on .page {
+    fill: var(--red);
+  }
+</style>

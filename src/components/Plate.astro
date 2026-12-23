@@ -1,0 +1,52 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Figure from './Figure.astro';
+import { projectUrl } from '../data/projects';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { id, data } = Astro.props.project;
+---
+
+<article class="plate" id={id}>
+  <h2><a href={projectUrl(id)}>Plate {data.plate}. {data.title}</a></h2>
+  <p class="summary">{data.summary} {data.key}</p>
+  <div class="drawing"><Figure name={data.figure} /></div>
+  <p class="more"><a href={projectUrl(id)}>How {data.title} works</a></p>
+</article>
+
+<style>
+  .plate {
+    border-top: 1.5px solid var(--rule);
+    padding-top: 16px;
+    display: flex;
+    flex-direction: column;
+    scroll-margin-top: 20px;
+  }
+  h2 a {
+    text-decoration-color: transparent;
+    transition: color 0.25s, text-decoration-color 0.25s;
+  }
+  h2 a:hover {
+    text-decoration-color: currentColor;
+  }
+  .summary {
+    margin-top: 6px;
+    max-width: 560px;
+  }
+  .drawing {
+    flex: 1;
+    display: grid;
+    align-items: end;
+    margin-top: 22px;
+  }
+  .more {
+    margin-top: 6px;
+  }
+  .more a {
+    display: inline-block;
+    padding: 8px 0;
+  }
+</style>

@@ -1,0 +1,17 @@
+---
+import SearchLoop from './figures/SearchLoop.astro';
+import CardDots from './figures/CardDots.astro';
+import Islands from './figures/Islands.astro';
+import SyncDial from './figures/SyncDial.astro';
+
+interface Props {
+  name: 'search-loop' | 'card-dots' | 'islands' | 'sync-dial';
+}
+
+const { name } = Astro.props;
+---
+
+{name === 'search-loop' && <SearchLoop />}
+{name === 'card-dots' && <CardDots />}
+{name === 'islands' && <Islands />}
+{name === 'sync-dial' && <SyncDial />}

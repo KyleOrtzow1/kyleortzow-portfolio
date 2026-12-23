@@ -1,0 +1,58 @@
+---
+// The index at the back of the atlas: each tool, and the plates it appears on.
+import type { CollectionEntry } from 'astro:content';
+import { projectUrl } from '../data/projects';
+
+interface Props {
+  projects: CollectionEntry<'projects'>[];
+}
+
+const index = new Map<string, CollectionEntry<'projects'>[]>();
+for (const project of Astro.props.projects) {
+  for (const tool of project.data.tools) index.set(tool, [...(index.get(tool) ?? []), project]);
+}
+const entries = [...index].sort(([a], [b]) => a.localeCompare(b, 'en', { sensitivity: 'base' }));
+---
+
+<dl>
+  {
+    entries.map(([tool, plates]) => (
+      <div>
+        <dt>{tool}</dt>
+        <dd>
+          {plates.map((p) => (
+            <a href={projectUrl(p.id)} aria-label={`Plate ${p.data.plate}, ${p.data.title}`} title={p.data.title}>
+              {p.data.plate}
+            </a>
+          ))}
+        </dd>
+      </div>
+    ))
+  }
+</dl>
+
+<style>
+  dl {
+    columns: 4 160px;
+    column-gap: clamp(28px, 3.4vw, 48px);
+  }
+  div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    break-inside: avoid;
+    border-bottom: 1px solid var(--sea);
+  }
+  dd {
+    display: flex;
+  }
+  a {
+    min-width: 28px;
+    padding: 8px;
+    text-align: center;
+    line-height: 1.5;
+  }
+  a:last-child {
+    margin-right: -8px;
+  }
+</style>

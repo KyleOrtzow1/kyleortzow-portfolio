@@ -1,0 +1,84 @@
+---
+import { site } from '../data/site';
+
+interface Props {
+  home: boolean;
+}
+
+const { home } = Astro.props;
+---
+
+<header>
+  {home ? <p>{site.role}</p> : <a class="name" href="/">{site.name}</a>}
+  <nav aria-label="Main">
+    <a href="/#work">Work</a>
+    <a href="/#experience">Experience</a>
+    <a href={site.resume}>Résumé</a>
+    <a href="#contact">Contact</a>
+    <span class="switch" role="group" aria-label="Chart colors">
+      <button type="button" data-pick="day">Day</button>
+      <button type="button" data-pick="night">Night</button>
+    </span>
+  </nav>
+</header>
+
+<script>
+  const root = document.documentElement;
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-pick]')];
+  const sync = () =>
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pick === root.dataset.chart)));
+
+  buttons.forEach((b) => b.addEventListener('click', () => (window as any).setChart(b.dataset.pick)));
+  new MutationObserver(sync).observe(root, { attributeFilter: ['data-chart'] });
+  sync();
+</script>
+
+<style>
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px 32px;
+    padding-bottom: 14px;
+  }
+  .name {
+    font-size: 30px;
+    font-weight: 500;
+    line-height: 1.1;
+    text-decoration: none;
+    padding-block: 6px;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 26px;
+  }
+  nav a {
+    padding: 9px 0;
+  }
+  .switch {
+    display: inline-flex;
+    gap: 14px;
+  }
+  .switch button {
+    min-height: 44px;
+    padding: 0 2px;
+    color: var(--soft);
+    border-bottom: 2px solid transparent;
+    transition: color 0.3s, border-color 0.3s;
+  }
+  .switch button:hover {
+    color: var(--red);
+  }
+  .switch button[aria-pressed='true'] {
+    color: var(--ink);
+    border-color: var(--red);
+  }
+  @media (max-width: 700px) {
+    nav {
+      gap: 0 20px;
+    }
+  }
+</style>

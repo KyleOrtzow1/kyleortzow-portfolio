@@ -1,0 +1,72 @@
+---
+// One dot for every 100 cards: 33,424 in all, 5,000 of them labeled by hand.
+const DOTS = 334;
+const LABELED = 50;
+const PER_ROW = 30;
+const STEP = 17.3;
+
+const dots = Array.from({ length: DOTS }, (_, i) => ({
+  x: (8 + (i % PER_ROW) * STEP).toFixed(1),
+  y: (8 + Math.floor(i / PER_ROW) * STEP).toFixed(1),
+  labeled: i < LABELED,
+}));
+---
+
+<div class="figure" id="card-dots">
+  <svg
+    viewBox="0 0 520 206"
+    role="img"
+    aria-label="334 dots, 50 of them red, for 33,424 cards and the 5,000 labeled by hand"
+  >
+    {dots.map((d) => <circle class:list={['dot', { labeled: d.labeled }]} cx={d.x} cy={d.y} r="5.7" />)}
+  </svg>
+  <div class="caption"><span data-caption>33,424 cards in all</span></div>
+</div>
+
+<script>
+  import { isStill, whenSeen } from '../../scripts/motion.js';
+
+  const figure = document.getElementById('card-dots')!;
+  const svg = figure.querySelector('svg')!;
+  const caption = figure.querySelector('[data-caption]')!;
+  const labeled = [...svg.querySelectorAll('.labeled')];
+
+  const show = (event: Event) => {
+    const dot = event.target as Element;
+    if (!dot.classList.contains('dot')) return;
+    const byHand = labeled.includes(dot);
+    svg.dataset.focus = byHand ? 'labeled' : 'rest';
+    caption.textContent = byHand
+      ? '5,000 cards labeled by hand'
+      : '28,424 more, for learning how cards are written';
+  };
+  svg.addEventListener('pointerover', show);
+  svg.addEventListener('pointerdown', show);
+  svg.addEventListener('pointerleave', () => {
+    delete svg.dataset.focus;
+    caption.textContent = '33,424 cards in all';
+  });
+
+  // The labels go on one by one, the first time the figure is seen.
+  whenSeen(svg, () => {
+    if (isStill()) return;
+    labeled.forEach((dot, i) => {
+      dot.classList.remove('labeled');
+      setTimeout(() => dot.classList.add('labeled'), 250 + i * 34);
+    });
+  });
+</script>
+
+<style>
+  .dot {
+    fill: var(--sea);
+    transition: fill 0.5s, opacity 0.35s;
+  }
+  .dot.labeled {
+    fill: var(--red);
+  }
+  svg[data-focus='labeled'] .dot:not(.labeled),
+  svg[data-focus='rest'] .dot.labeled {
+    opacity: 0.22;
+  }
+</style>

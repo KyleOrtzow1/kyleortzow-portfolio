@@ -1,29 +1,21 @@
 {
   "name": "kyleortzow-portfolio",
-  "version": "1.0.0",
-  "description": "Kyle Ortzow's professional portfolio showcasing computer science projects and experience",
-  "main": "index.html",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Kyle Ortzow's portfolio, drawn as a statistical atlas",
   "scripts": {
-    "dev": "python -m http.server 8000",
-    "preview": "python -m http.server 8000",
-    "clean": "echo Cleaning build artifacts...",
-    "validate": "echo Validating HTML structure..."
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/KyleOrtzow1/kyleortzow-portfolio.git"
+  "engines": {
+    "node": ">=22.12.0"
   },
-  "keywords": [
-    "portfolio",
-    "computer-science",
-    "web-development",
-    "static-site"
-  ],
   "author": "Kyle Ortzow <kortzow@gmail.com>",
   "license": "MIT",
-  "bugs": {
-    "url": "https://github.com/KyleOrtzow1/kyleortzow-portfolio/issues"
-  },
-  "homepage": "https://github.com/KyleOrtzow1/kyleortzow-portfolio#readme",
-  "devDependencies": {}
+  "dependencies": {
+    "@fontsource-variable/jost": "^5.3.1",
+    "astro": "^7.5.3"
+  }
 }
