@@ -1,6 +1,6 @@
 ---
 title: Oracle Search
-plate: 2
+order: 2
 year: 2025
 note: a search that corrects itself
 summary: Describe the Magic card you want in plain English. The system searches, judges its own results, and decides whether to try again.

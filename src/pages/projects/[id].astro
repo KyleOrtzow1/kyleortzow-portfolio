@@ -20,7 +20,7 @@ const { Content } = await render(project);
 <Base title={data.title} description={data.summary}>
   <article>
     <div class="head">
-      <p class="plate">Plate {data.plate}, {data.year}</p>
+      <p class="year">{data.year}</p>
       <h1>{data.title}</h1>
       <p class="summary">{data.summary} {data.key}</p>
       <p class="links">{[data.live, ...data.links].filter((l) => l !== undefined).map((l) => <a href={l.href}>{l.label}</a>)}</p>
@@ -32,7 +32,7 @@ const { Content } = await render(project);
       <ul>{data.tools.map((t) => <li>{t}</li>)}</ul>
     </aside>
   </article>
-  <p class="next"><a href={projectUrl(next.id)}>Next, plate {next.data.plate}: {next.data.title}</a></p>
+  <p class="next"><a href={projectUrl(next.id)}>Next: {next.data.title}</a></p>
 </Base>
 
 <style>
@@ -50,7 +50,7 @@ const { Content } = await render(project);
     letter-spacing: -0.01em;
     margin-top: 4px;
   }
-  .plate {
+  .year {
     color: var(--soft);
   }
   .summary {

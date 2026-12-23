@@ -10,26 +10,31 @@ interface Props {
 const { id, data } = Astro.props.project;
 ---
 
-<article class="plate" id={id}>
-  <h2><a href={projectUrl(id)}>Plate {data.plate}. {data.title}</a></h2>
+<article id={id}>
+  <h3><a href={projectUrl(id)}>{data.title}</a></h3>
   <p class="summary">{data.summary} {data.key}</p>
   <div class="drawing"><Figure name={data.figure} /></div>
   <p class="more"><a href={projectUrl(id)} aria-label={`How it works: ${data.title}`}>How it works</a>{data.live && <a href={data.live.href}>{data.live.label}</a>}</p>
 </article>
 
 <style>
-  .plate {
+  article {
     border-top: 1.5px solid var(--rule);
     padding-top: 16px;
     display: flex;
     flex-direction: column;
     scroll-margin-top: 20px;
   }
-  h2 a {
+  h3 {
+    font-size: 30px;
+    font-weight: 500;
+    line-height: 1.15;
+  }
+  h3 a {
     text-decoration-color: transparent;
     transition: color 0.25s, text-decoration-color 0.25s;
   }
-  h2 a:hover {
+  h3 a:hover {
     text-decoration-color: currentColor;
   }
   .summary {

@@ -1,5 +1,5 @@
 ---
-// The index at the back of the atlas: each tool, and the plates it appears on.
+// The index at the back of the atlas: each tool, and the projects made with it.
 import type { CollectionEntry } from 'astro:content';
 import { projectUrl } from '../data/projects';
 
@@ -16,14 +16,12 @@ const entries = [...index].sort(([a], [b]) => a.localeCompare(b, 'en', { sensiti
 
 <dl>
   {
-    entries.map(([tool, plates]) => (
+    entries.map(([tool, made]) => (
       <div>
         <dt>{tool}</dt>
         <dd>
-          {plates.map((p) => (
-            <a href={projectUrl(p.id)} aria-label={`Plate ${p.data.plate}, ${p.data.title}`} title={p.data.title}>
-              {p.data.plate}
-            </a>
+          {made.map((p) => (
+            <a href={projectUrl(p.id)}>{p.data.title}</a>
           ))}
         </dd>
       </div>
@@ -33,26 +31,30 @@ const entries = [...index].sort(([a], [b]) => a.localeCompare(b, 'en', { sensiti
 
 <style>
   dl {
-    columns: 4 160px;
-    column-gap: clamp(28px, 3.4vw, 48px);
+    columns: 3 320px;
+    column-gap: clamp(28px, 4vw, 64px);
   }
   div {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: baseline;
+    gap: 20px;
     break-inside: avoid;
+    padding: 7px 0;
     border-bottom: 1px solid var(--sea);
   }
   dd {
     display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0 18px;
+    text-align: right;
   }
   a {
-    min-width: 28px;
-    padding: 8px;
-    text-align: center;
-    line-height: 1.5;
+    color: var(--soft);
+    text-decoration-color: var(--sea);
   }
-  a:last-child {
-    margin-right: -8px;
+  a:hover {
+    color: var(--red);
   }
 </style>

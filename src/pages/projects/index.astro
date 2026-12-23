@@ -5,13 +5,12 @@ import { getProjects, projectUrl } from '../../data/projects';
 const projects = await getProjects();
 ---
 
-<Base title="Plates" description="Every project in Kyle Ortzow’s atlas, in order.">
-  <h1>Plates</h1>
+<Base title="Projects" description="Every project in Kyle Ortzow’s atlas, in order.">
+  <h1>Projects</h1>
   <ol>
     {
       projects.map(({ id, data }) => (
         <li>
-          <span class="number">{data.plate}</span>
           <h2>
             <a href={projectUrl(id)}>{data.title}</a>
           </h2>
@@ -37,25 +36,24 @@ const projects = await getProjects();
   }
   li {
     display: grid;
-    grid-template-columns: 40px minmax(0, 4fr) minmax(0, 7fr) auto;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr) auto;
     gap: 4px 24px;
     align-items: baseline;
     border-top: 1px solid var(--sea);
     padding: 18px 0;
   }
-  .number,
   .year {
     color: var(--soft);
   }
   @media (max-width: 700px) {
     li {
-      grid-template-columns: 24px minmax(0, 1fr) auto;
+      grid-template-columns: minmax(0, 1fr) auto;
     }
     li p {
-      grid-column: 2;
+      grid-column: 1;
     }
     .year {
-      grid-column: 3;
+      grid-column: 2;
       grid-row: 1;
     }
   }

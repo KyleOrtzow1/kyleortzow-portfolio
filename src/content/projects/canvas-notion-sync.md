@@ -1,6 +1,6 @@
 ---
 title: Canvas–Notion Sync
-plate: 1
+order: 1
 year: 2025
 note: homework, filed by itself
 summary: A Chrome extension that copies Canvas assignments into Notion every thirty minutes.

@@ -1,6 +1,6 @@
 # Kyle Ortzow's portfolio
 
-The source of [kyleortzow.com](https://kyleortzow.com), drawn as a statistical atlas in the tradition of William Playfair, Joseph Priestley and the mid-century world atlases. My name is an island on a sea chart, projects are plates, and experience is a chart of time.
+The source of [kyleortzow.com](https://kyleortzow.com), drawn as a statistical atlas in the tradition of William Playfair, Joseph Priestley and the mid-century world atlases. My name is an island on a sea chart, each project has its own figure, and experience is a chart of time.
 
 Built with [Astro](https://astro.build), a WebGL shader and no UI framework.
 
@@ -29,7 +29,7 @@ Then open http://localhost:4321. Pages update as you save.
 
 ### Adding a project
 
-Copy one of the files in `src/content/projects/`. The file name becomes the address. The front matter sets the plate number, the tools (which build the index) and `marker`, which is the letter of the name the project stands on, counted from 0, and whether its label sits above or below. `src/content.config.ts` describes every field.
+Copy one of the files in `src/content/projects/`. The file name becomes the address. The front matter sets its place in the order, the tools (which build the index) and `marker`, which is the letter of the name the project stands on, counted from 0, and whether its label sits above or below. `src/content.config.ts` describes every field.
 
 `live` is where people can use the project. It appears on the homepage as well as the project page. `figure` names a drawing from `src/components/figures/`. A new drawing also needs a line in `src/components/Figure.astro` and in `src/content.config.ts`.
 

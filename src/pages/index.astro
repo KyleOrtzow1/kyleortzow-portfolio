@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import ChartMap from '../components/ChartMap.astro';
-import Plate from '../components/Plate.astro';
+import ProjectSummary from '../components/ProjectSummary.astro';
 import TimeChart from '../components/TimeChart.astro';
 import ToolIndex from '../components/ToolIndex.astro';
 import { getProjects } from '../data/projects';
@@ -22,8 +22,9 @@ const projects = await getProjects();
     </div>
   </div>
 
-  <section class="plates" id="work" aria-label="Work">
-    {projects.map((project) => <Plate project={project} />)}
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="projects">{projects.map((project) => <ProjectSummary project={project} />)}</div>
   </section>
 
   <section id="experience">
@@ -34,7 +35,6 @@ const projects = await getProjects();
 
   <section id="index">
     <h2>Index of tools</h2>
-    <p class="note">The numbers are plates.</p>
     <ToolIndex projects={projects} />
   </section>
 </Base>
@@ -61,21 +61,25 @@ const projects = await getProjects();
   .controls[hidden] {
     display: none;
   }
-  .plates {
+  .projects {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 430px), 1fr));
     gap: 64px 72px;
-    margin-top: 60px;
   }
   section {
     scroll-margin-top: 24px;
+  }
+  #projects {
+    margin-top: 60px;
   }
   #experience,
   #index {
     margin-top: 88px;
   }
-  #experience h2 {
-    margin-bottom: 16px;
+  h2 {
+    font-size: clamp(38px, 4vw, 52px);
+    line-height: 1.1;
+    margin-bottom: 18px;
   }
   .note {
     color: var(--soft);
@@ -84,17 +88,16 @@ const projects = await getProjects();
   #experience .note {
     margin-top: 10px;
   }
-  #index .note {
-    margin-bottom: 12px;
-  }
   @media (max-width: 700px) {
     .intro {
       font-size: 20px;
       flex-basis: 100%;
     }
-    .plates {
+    .projects {
       gap: 52px;
-      margin-top: 40px;
+    }
+    #projects {
+      margin-top: 44px;
     }
     #experience,
     #index {

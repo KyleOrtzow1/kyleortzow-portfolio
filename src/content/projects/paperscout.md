@@ -1,6 +1,6 @@
 ---
 title: PaperScout
-plate: 4
+order: 4
 year: 2026
 note: a research assistant
 summary: A research assistant that finds and summarizes arXiv papers. Every reader gets a private library, with nothing shared between them.

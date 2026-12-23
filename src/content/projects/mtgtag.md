@@ -1,6 +1,6 @@
 ---
 title: MTGTag
-plate: 3
+order: 3
 year: 2025
 note: reads 33,424 Magic cards
 summary: A model that reads a Magic card and says what it does.
