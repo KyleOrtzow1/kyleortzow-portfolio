@@ -3,7 +3,7 @@ title: MTGTag
 order: 6
 year: 2025
 note: reads 33,424 Magic cards
-summary: A model that reads a Magic card and says what it does.
+summary: A model that sorts Magic cards by what they do, such as drawing cards or removing threats. It uses 83 labels that aren't printed on any card.
 key: Each dot is 100 cards. The red ones I labeled by hand.
 marker: { letter: 9, side: bottom }
 figure: card-dots
