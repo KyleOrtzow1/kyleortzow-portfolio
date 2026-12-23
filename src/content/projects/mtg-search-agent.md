@@ -7,6 +7,7 @@ summary: Describe the Magic card you want in plain English. The system searches,
 marker: { letter: 4, side: bottom }
 figure: search-loop
 tools: [Python, TypeScript, FastAPI, React, PostgreSQL, Docker, Azure, OpenAI API, WebSockets]
+live: { label: Try Oracle Search, href: 'https://brave-smoke-026065510.7.azurestaticapps.net/' }
 links:
   - { label: Source on GitHub, href: 'https://github.com/KyleOrtzow1/mtg-search-agent' }
 ---
@@ -29,8 +30,8 @@ Five rounds is the limit. Each step streams to the browser over a WebSocket, so 
 
 **Decisions use numbers.** The stopping call sees computed statistics, not a summary written by another model.
 
-**One worker, on purpose.** Live searches are held in memory so that a dropped connection can resume. That limits the closed beta to a single server process, and the limit is documented.
+**One worker, on purpose.** Live searches are held in memory so that a dropped connection can resume. That limits it to a single server process, and the limit is documented.
 
 **Tests use a real database.** Each run starts PostgreSQL in a container and rolls back after every test.
 
-It runs on Azure with Google sign-in, as a closed beta.
+It runs on Azure, with Google sign-in.
