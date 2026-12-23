@@ -44,7 +44,7 @@ export const roles: Role[] = [
     place: 'Fastly',
     from: [2026, 5],
     to: [2026, 8],
-    text: 'I worked on bot detection for the anti-abuse team. I trained machine learning models to spot bots from the fingerprints of their encrypted connections (JA3 and JA4), and improved the data pipelines behind them with BigQuery and BigFrames.',
+    text: 'I worked on bot detection for the anti-abuse team. I engineered features and trained models, including XGBoost, to spot bots from the fingerprints of their encrypted connections (JA3 and JA4). I also improved the data pipelines behind them with BigQuery and BigFrames.',
     kind: 'work',
   },
 ];

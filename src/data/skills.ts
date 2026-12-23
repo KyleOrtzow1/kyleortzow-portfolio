@@ -1,5 +1,5 @@
-/** Where a skill was used: a project's file name, or a job from the experience section. */
-type Place = { project: string } | { job: string };
+/** Where a skill was used: a project's file name, an entry in other-work.ts, or a job from the experience section. */
+type Place = { project: string } | { other: string } | { job: string };
 
 export interface Skill {
   name: string;
@@ -15,6 +15,8 @@ const oracle = project('mtg-search-agent');
 const paperscout = project('paperscout');
 const mtgtag = project('mtgtag');
 const canvas = project('canvas-notion-sync');
+const coursework: Place = { other: 'parallel-computing' };
+const gateway: Place = { other: 'ai-gateway' };
 
 export const skillGroups: { name: string; skills: Skill[] }[] = [
   {
@@ -22,7 +24,7 @@ export const skillGroups: { name: string; skills: Skill[] }[] = [
     skills: [
       { name: 'Fine-tuning language models', places: [pii, mtgtag] },
       { name: 'Model evaluation and tuning', places: [pii, mtgtag] },
-      { name: 'Bot detection models', places: [fastly] },
+      { name: 'XGBoost and feature engineering', places: [fastly] },
       { name: 'Quantization', places: [perlmutter] },
       { name: 'PyTorch and Transformers', places: [pii, mtgtag] },
     ],
@@ -32,6 +34,8 @@ export const skillGroups: { name: string; skills: Skill[] }[] = [
     skills: [
       { name: 'Multi-GPU inference with vLLM', places: [perlmutter] },
       { name: 'Performance modeling and profiling', places: [perlmutter] },
+      { name: 'CUDA', places: [coursework] },
+      { name: 'OpenMP and MPI', places: [coursework] },
       { name: 'Supercomputer jobs with Slurm', places: [perlmutter] },
     ],
   },
@@ -57,6 +61,7 @@ export const skillGroups: { name: string; skills: Skill[] }[] = [
     skills: [
       { name: 'Docker and Azure', places: [oracle] },
       { name: 'Cloudflare Workers', places: [paperscout] },
+      { name: 'Self-hosted model gateway', places: [gateway] },
     ],
   },
   {

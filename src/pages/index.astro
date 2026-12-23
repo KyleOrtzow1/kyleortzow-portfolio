@@ -5,7 +5,7 @@ import ProjectSummary from '../components/ProjectSummary.astro';
 import TimeChart from '../components/TimeChart.astro';
 import Skills from '../components/Skills.astro';
 import { getProjects } from '../data/projects';
-import { inProgress } from '../data/in-progress';
+import { otherWork } from '../data/other-work';
 
 const projects = await getProjects();
 ---
@@ -27,13 +27,16 @@ const projects = await getProjects();
   <section id="projects">
     <h2>Projects</h2>
     <div class="projects">{projects.map((project) => <ProjectSummary project={project} />)}</div>
-    <div class="in-progress">
-      <h3>In progress</h3>
+    <div class="other-work">
+      <h3>Other work</h3>
       <dl>
         {
-          inProgress.map(({ name, text }) => (
-            <div>
-              <dt>{name}</dt>
+          otherWork.map(({ id, name, inProgress, text }) => (
+            <div id={id}>
+              <dt>
+                {name}
+                {inProgress && <span>In progress</span>}
+              </dt>
               <dd>{text}</dd>
             </div>
           ))
@@ -85,26 +88,33 @@ const projects = await getProjects();
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 430px), 1fr));
     gap: 64px 72px;
   }
-  .in-progress {
+  .other-work {
     margin-top: 64px;
   }
-  .in-progress h3 {
+  .other-work h3 {
     font-weight: 500;
     padding-bottom: 8px;
     border-bottom: 1px solid var(--rule);
     font-size: 22px;
   }
-  .in-progress dl div {
+  .other-work dl div {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 430px), 1fr));
     gap: 4px 72px;
-    padding-top: 14px;
+    padding: 14px 0 20px;
+    scroll-margin-top: 24px;
   }
-  .in-progress dt {
+  .other-work dt span {
+    display: block;
+    color: var(--soft);
+    font-size: 16px;
+    font-weight: 400;
+  }
+  .other-work dt {
     font-weight: 500;
     font-size: 22px;
   }
-  .in-progress dd {
+  .other-work dd {
     max-width: 580px;
   }
   section {

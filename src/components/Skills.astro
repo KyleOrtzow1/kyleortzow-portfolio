@@ -2,6 +2,7 @@
 // Each skill, with the projects and jobs where it was used.
 import type { CollectionEntry } from 'astro:content';
 import { projectUrl } from '../data/projects';
+import { otherWork } from '../data/other-work';
 import { skillGroups } from '../data/skills';
 
 interface Props {
@@ -10,8 +11,13 @@ interface Props {
 
 const { projects } = Astro.props;
 
-function link(place: { project: string } | { job: string }) {
+function link(place: { project: string } | { other: string } | { job: string }) {
   if ('job' in place) return { href: '#experience', title: place.job };
+  if ('other' in place) {
+    const entry = otherWork.find((o) => o.id === place.other);
+    if (!entry) throw new Error(`skills.ts names other work that doesn't exist: ${place.other}`);
+    return { href: `#${entry.id}`, title: entry.short };
+  }
   const project = projects.find((p) => p.id === place.project);
   if (!project) throw new Error(`skills.ts names a project that doesn't exist: ${place.project}`);
   return { href: projectUrl(project.id), title: project.data.short ?? project.data.title };
