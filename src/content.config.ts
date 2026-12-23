@@ -19,6 +19,8 @@ const projects = defineCollection({
     marker: z.object({ letter: z.number().min(0).max(9), side: z.enum(['top', 'bottom']) }),
     figure: z.enum(['search-loop', 'card-dots', 'islands', 'sync-dial']),
     tools: z.array(z.string()),
+    /** Where to use the real thing. Shown on the homepage plate as well as the project's page. */
+    live: z.object({ label: z.string(), href: z.string().url() }).optional(),
     links: z.array(z.object({ label: z.string(), href: z.string().url() })),
   }),
 });

@@ -31,7 +31,7 @@ Then open http://localhost:4321. Pages update as you save.
 
 Copy one of the files in `src/content/projects/`. The file name becomes the address. The front matter sets the plate number, the tools (which build the index) and `marker`, which is the letter of the name the project stands on, counted from 0, and whether its label sits above or below. `src/content.config.ts` describes every field.
 
-`figure` names a drawing from `src/components/figures/`. A new drawing also needs a line in `src/components/Figure.astro` and in `src/content.config.ts`.
+`live` is where people can use the project. It appears on the homepage as well as the project page. `figure` names a drawing from `src/components/figures/`. A new drawing also needs a line in `src/components/Figure.astro` and in `src/content.config.ts`.
 
 ## The map
 

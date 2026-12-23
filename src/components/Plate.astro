@@ -14,7 +14,7 @@ const { id, data } = Astro.props.project;
   <h2><a href={projectUrl(id)}>Plate {data.plate}. {data.title}</a></h2>
   <p class="summary">{data.summary} {data.key}</p>
   <div class="drawing"><Figure name={data.figure} /></div>
-  <p class="more"><a href={projectUrl(id)}>How {data.title} works</a></p>
+  <p class="more"><a href={projectUrl(id)} aria-label={`How it works: ${data.title}`}>How it works</a>{data.live && <a href={data.live.href}>{data.live.label}</a>}</p>
 </article>
 
 <style>
@@ -43,6 +43,9 @@ const { id, data } = Astro.props.project;
     margin-top: 22px;
   }
   .more {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 26px;
     margin-top: 6px;
   }
   .more a {

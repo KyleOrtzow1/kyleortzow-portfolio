@@ -7,8 +7,8 @@ summary: A research assistant that finds and summarizes arXiv papers. Every read
 marker: { letter: 8, side: bottom }
 figure: islands
 tools: [TypeScript, React, Cloudflare Workers, Durable Objects, SQLite, Workers AI]
+live: { label: Try PaperScout, href: 'https://cf_ai_paperscout.kyleortzow.workers.dev/' }
 links:
-  - { label: Live demo, href: 'https://cf_ai_paperscout.kyleortzow.workers.dev/' }
   - { label: Source on GitHub, href: 'https://github.com/KyleOrtzow1/cf_ai_paperscout' }
 ---
 

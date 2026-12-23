@@ -8,8 +8,8 @@ key: One mark for each sync in a day.
 marker: { letter: 2, side: top }
 figure: sync-dial
 tools: [JavaScript, Chrome extensions, Canvas API, Notion API, Web Crypto]
+live: { label: Get it on the Chrome Web Store, href: 'https://chromewebstore.google.com/detail/canvas-notion-assignment/jfpfjddboheaahanhfllobpkpelhgomm' }
 links:
-  - { label: Chrome Web Store, href: 'https://chromewebstore.google.com/detail/canvas-notion-assignment/jfpfjddboheaahanhfllobpkpelhgomm' }
   - { label: Source on GitHub, href: 'https://github.com/KyleOrtzow1/CanvasNotionSync' }
 ---
 

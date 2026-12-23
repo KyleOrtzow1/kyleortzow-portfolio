@@ -23,7 +23,7 @@ const { Content } = await render(project);
       <p class="plate">Plate {data.plate}, {data.year}</p>
       <h1>{data.title}</h1>
       <p class="summary">{data.summary} {data.key}</p>
-      <p class="links">{data.links.map((l) => <a href={l.href}>{l.label}</a>)}</p>
+      <p class="links">{[data.live, ...data.links].filter((l) => l !== undefined).map((l) => <a href={l.href}>{l.label}</a>)}</p>
     </div>
     <div class="drawing"><Figure name={data.figure} /></div>
     <div class="text"><Content /></div>
