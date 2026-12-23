@@ -1,0 +1,51 @@
+---
+// A button that plays an animation again. The arrow marks it as a replay, and turns once when pressed.
+interface Props {
+  id?: string;
+}
+---
+
+<button class="quiet replay" type="button" id={Astro.props.id}>
+  <svg viewBox="0 0 16 16" aria-hidden="true">
+    <path d="M13.2 8.4A5.3 5.3 0 1 1 11.4 4"></path>
+    <path d="M11.9 1.2V4.4H8.7"></path>
+  </svg>
+  <span><slot /></span>
+</button>
+
+<script>
+  import { isStill } from '../scripts/motion.js';
+
+  for (const button of document.querySelectorAll('.replay')) {
+    button.addEventListener('click', () => {
+      if (isStill()) return;
+      button
+        .querySelector('svg')!
+        .animate([{ transform: 'rotate(0)' }, { transform: 'rotate(360deg)' }], { duration: 700, easing: 'ease-in-out' });
+    });
+  }
+</script>
+
+<style>
+  .replay {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    text-decoration: none;
+  }
+  span {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
+  }
+  .replay svg {
+    flex: none;
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+</style>

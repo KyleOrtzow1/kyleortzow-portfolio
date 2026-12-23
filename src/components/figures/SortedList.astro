@@ -1,4 +1,6 @@
 ---
+import ReplayButton from '../ReplayButton.astro';
+
 // Assignments leave their courses on the left and land in one list, ordered by due date. The data is made up.
 const courses = ['Biology', 'History', 'Statistics', 'Writing'];
 const assignments = [
@@ -49,7 +51,7 @@ const rows = assignments.map((a, i) => {
   </svg>
   <div class="caption">
     <span data-caption>A made-up example</span>
-    <button class="quiet" type="button">Sync again</button>
+    <ReplayButton>Sync again</ReplayButton>
   </div>
 </div>
 

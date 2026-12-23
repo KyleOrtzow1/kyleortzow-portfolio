@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import ChartMap from '../components/ChartMap.astro';
 import ProjectSummary from '../components/ProjectSummary.astro';
 import TimeChart from '../components/TimeChart.astro';
+import ReplayButton from '../components/ReplayButton.astro';
 import Skills from '../components/Skills.astro';
 import { getProjects } from '../data/projects';
 import { otherWork } from '../data/other-work';
@@ -19,7 +20,7 @@ const projects = await getProjects();
       class of 2026.
     </p>
     <div class="controls" id="chart-controls">
-      <button class="quiet" type="button" id="survey">Survey again</button>
+      <ReplayButton id="survey">Survey again</ReplayButton>
       <button class="quiet" type="button" id="hold">Pause motion</button>
     </div>
   </div>
