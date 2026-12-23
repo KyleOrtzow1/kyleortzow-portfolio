@@ -4,9 +4,9 @@ order: 1
 year: 2025
 note: homework, filed by itself
 summary: A Chrome extension that copies Canvas assignments into Notion every thirty minutes.
-key: One mark for each sync in a day.
+key: Each line is an assignment moving from its course into one list, sorted by due date.
 marker: { letter: 1, side: top }
-figure: sync-dial
+figure: sorted-list
 tools: [JavaScript, Chrome extensions, Canvas API, Notion API, Web Crypto]
 live: { label: Get it on the Chrome Web Store, href: 'https://chromewebstore.google.com/detail/canvas-notion-assignment/jfpfjddboheaahanhfllobpkpelhgomm' }
 links:

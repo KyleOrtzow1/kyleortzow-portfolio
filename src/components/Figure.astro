@@ -2,7 +2,7 @@
 import SearchLoop from './figures/SearchLoop.astro';
 import CardDots from './figures/CardDots.astro';
 import Islands from './figures/Islands.astro';
-import SyncDial from './figures/SyncDial.astro';
+import SortedList from './figures/SortedList.astro';
 import TimingChart from './figures/TimingChart.astro';
 import Redaction from './figures/Redaction.astro';
 import type { CollectionEntry } from 'astro:content';
@@ -17,6 +17,6 @@ const { name } = Astro.props;
 {name === 'search-loop' && <SearchLoop />}
 {name === 'card-dots' && <CardDots />}
 {name === 'islands' && <Islands />}
-{name === 'sync-dial' && <SyncDial />}
+{name === 'sorted-list' && <SortedList />}
 {name === 'timing-chart' && <TimingChart />}
 {name === 'redaction' && <Redaction />}

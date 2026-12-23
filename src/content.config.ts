@@ -19,7 +19,7 @@ const projects = defineCollection({
     key: z.string().optional(),
     /** Where the marker stands: a letter of "KyleOrtzow" by position from 0, and which end. */
     marker: z.object({ letter: z.number().min(0).max(9), side: z.enum(['top', 'bottom']) }),
-    figure: z.enum(['search-loop', 'card-dots', 'islands', 'sync-dial', 'timing-chart', 'redaction']),
+    figure: z.enum(['search-loop', 'card-dots', 'islands', 'sorted-list', 'timing-chart', 'redaction']),
     tools: z.array(z.string()),
     /** Where to use the real thing. Shown on the homepage as well as the project's page. */
     live: z.object({ label: z.string(), href: z.string().url() }).optional(),
