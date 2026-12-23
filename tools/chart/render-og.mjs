@@ -5,7 +5,6 @@ import { chromium } from 'playwright';
 const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 const page = await browser.newPage({
   viewport: { width: 1200, height: 630 },
-  colorScheme: 'light',
   reducedMotion: 'reduce',
 });
 await page.goto(process.argv[2] ?? 'http://localhost:4321');

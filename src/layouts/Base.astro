@@ -17,7 +17,7 @@ const url = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-chart="night">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -33,22 +33,16 @@ const url = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:image:alt" content="Kyle Ortzow, drawn as an island on a sea chart" />
     <meta name="twitter:card" content="summary_large_image" />
     <script is:inline>
-      // Sets day or night before the first paint. Header.astro has the switch.
-      (function () {
-        var root = document.documentElement;
-        var dark = matchMedia('(prefers-color-scheme: dark)');
-        window.setChart = function (pick) {
-          try {
-            if (pick) localStorage.setItem('atlas-chart', pick);
-            pick = localStorage.getItem('atlas-chart') || pick;
-          } catch (e) {}
-          root.dataset.chart = pick || (dark.matches ? 'night' : 'day');
-        };
-        window.setChart();
-        dark.addEventListener('change', function () {
-          window.setChart();
-        });
-      })();
+      // Night is the default. A visitor's own choice is applied before the first paint.
+      // Header.astro has the switch.
+      window.setChart = function (pick) {
+        try {
+          if (pick) localStorage.setItem('atlas-chart', pick);
+          pick = pick || localStorage.getItem('atlas-chart');
+        } catch (e) {}
+        document.documentElement.dataset.chart = pick === 'day' ? 'day' : 'night';
+      };
+      window.setChart();
     </script>
   </head>
   <body>
