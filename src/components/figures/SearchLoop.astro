@@ -3,18 +3,18 @@ import ReplayButton from '../ReplayButton.astro';
 
 const steps = [
   { x: 60, name: 'Ask', note: 'in plain English' },
-  { x: 230, name: 'Write', note: 'a search query' },
-  { x: 400, name: 'Score', note: 'every card found' },
-  { x: 570, name: 'Decide', note: 'stop or refine' },
+  { x: 230, name: 'Rank', note: 'every card' },
+  { x: 400, name: 'Judge', note: 'likely matches' },
+  { x: 570, name: 'Check', note: 'anything better?' },
 ];
-const arcs = [92, 70, 48, 26].map((y) => `M570 128C570 ${y} 230 ${y} 230 128`);
+const arcs = [100, 86, 72, 58, 44, 30, 16, 2, -12].map((y) => `M570 128C570 ${y} 230 ${y} 230 128`);
 ---
 
 <div class="figure" id="search-loop">
   <svg
     viewBox="0 -14 640 250"
     role="img"
-    aria-label="Ask, write, score, decide, then back to write, for up to five rounds"
+    aria-label="Ask, rank, judge, check, then back to rank, for up to ten rounds"
   >
     <path d="M60 150H570" stroke="var(--ink)" stroke-width="1.5"></path>
     {arcs.map((d) => <path class="arc" d={d} />)}
@@ -30,7 +30,7 @@ const arcs = [92, 70, 48, 26].map((y) => `M570 128C570 ${y} 230 ${y} 230 128`);
     <circle class="token" cx="60" cy="150" r="7" opacity="0"></circle>
   </svg>
   <div class="caption">
-    <span data-caption>Up to five rounds</span>
+    <span data-caption>Up to ten rounds</span>
     <ReplayButton label="Run a search" />
   </div>
 </div>
@@ -69,8 +69,8 @@ const arcs = [92, 70, 48, 26].map((y) => `M570 128C570 ${y} 230 ${y} 230 128`);
 
   async function run() {
     const id = ++current;
-    const rounds = 2 + Math.floor(Math.random() * 4);
-    const result = `An example: good enough after ${rounds} rounds`;
+    const rounds = 3 + Math.floor(Math.random() * 4);
+    const result = `An example: nothing better after ${rounds} rounds`;
     arcs.forEach((a) => a.classList.remove('done'));
 
     if (isStill()) {
@@ -86,10 +86,10 @@ const arcs = [92, 70, 48, 26].map((y) => `M570 128C570 ${y} 230 ${y} 230 128`);
 
     token.setAttribute('opacity', '1');
     light(0);
-    caption.textContent = 'Round 1 of 5 at most';
+    caption.textContent = 'Round 1 of 10 at most';
     await slide(60, 230);
     for (let round = 1; round <= rounds; round++) {
-      caption.textContent = `Round ${round} of 5 at most`;
+      caption.textContent = `Round ${round} of 10 at most`;
       light(1);
       await pause(260);
       await slide(230, 400);

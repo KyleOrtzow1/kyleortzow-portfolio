@@ -42,7 +42,8 @@ export const skillGroups: { name: string; skills: Skill[] }[] = [
   {
     name: 'Language model applications',
     skills: [
-      { name: 'Agents and tool calling', places: [spellseek, paperscout] },
+      { name: 'Agents and tool calling', places: [paperscout] },
+      { name: 'Search with embeddings', places: [spellseek] },
       { name: 'Structured outputs', places: [spellseek] },
       { name: 'Streaming responses', places: [spellseek, paperscout] },
     ],
@@ -60,6 +61,7 @@ export const skillGroups: { name: string; skills: Skill[] }[] = [
     name: 'Infrastructure',
     skills: [
       { name: 'Docker and Azure', places: [spellseek] },
+      { name: 'Cloudflare Tunnel', places: [spellseek] },
       { name: 'Cloudflare Workers', places: [paperscout] },
       { name: 'Self-hosted model gateway', places: [gateway] },
     ],
