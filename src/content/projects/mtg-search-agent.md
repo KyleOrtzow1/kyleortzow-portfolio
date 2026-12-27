@@ -1,5 +1,5 @@
 ---
-title: Oracle Search
+title: Spellseek
 order: 4
 year: 2025
 note: a search that corrects itself
@@ -7,14 +7,14 @@ summary: Describe the Magic card you want in plain English. The system searches,
 marker: { letter: 5, side: bottom }
 figure: search-loop
 tools: [Python, TypeScript, FastAPI, React, PostgreSQL, Docker, Azure, OpenAI API, WebSockets]
-live: { label: Try Oracle Search, href: 'https://brave-smoke-026065510.7.azurestaticapps.net/' }
+live: { label: Try Spellseek, href: 'https://spellseek.app/' }
 links:
   - { label: Source on GitHub, href: 'https://github.com/KyleOrtzow1/mtg-search-agent' }
 ---
 
 Scryfall, the main search engine for Magic cards, is powerful and unforgiving. It expects exact operators such as `ci<=wr` and `otag:removal`, and most players don't know them. Asking a language model to write one query is fragile too. It often returns too few cards, too many, or the wrong ones.
 
-Oracle Search lets the model iterate instead.
+Spellseek lets the model iterate instead.
 
 ## How a search runs
 

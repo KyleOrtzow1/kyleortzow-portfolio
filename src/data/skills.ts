@@ -11,7 +11,7 @@ const fastly: Place = { job: 'Fastly' };
 
 const perlmutter = project('perlmutter-inference');
 const pii = project('pii-detector');
-const oracle = project('mtg-search-agent');
+const spellseek = project('mtg-search-agent');
 const paperscout = project('paperscout');
 const mtgtag = project('mtgtag');
 const canvas = project('canvas-notion-sync');
@@ -42,24 +42,24 @@ export const skillGroups: { name: string; skills: Skill[] }[] = [
   {
     name: 'Language model applications',
     skills: [
-      { name: 'Agents and tool calling', places: [oracle, paperscout] },
-      { name: 'Structured outputs', places: [oracle] },
-      { name: 'Streaming responses', places: [oracle, paperscout] },
+      { name: 'Agents and tool calling', places: [spellseek, paperscout] },
+      { name: 'Structured outputs', places: [spellseek] },
+      { name: 'Streaming responses', places: [spellseek, paperscout] },
     ],
   },
   {
     name: 'Data and backend',
     skills: [
       { name: 'BigQuery and BigFrames', places: [fastly] },
-      { name: 'FastAPI', places: [oracle] },
-      { name: 'PostgreSQL', places: [oracle] },
+      { name: 'FastAPI', places: [spellseek] },
+      { name: 'PostgreSQL', places: [spellseek] },
       { name: 'SQLite', places: [paperscout] },
     ],
   },
   {
     name: 'Infrastructure',
     skills: [
-      { name: 'Docker and Azure', places: [oracle] },
+      { name: 'Docker and Azure', places: [spellseek] },
       { name: 'Cloudflare Workers', places: [paperscout] },
       { name: 'Self-hosted model gateway', places: [gateway] },
     ],
@@ -67,7 +67,7 @@ export const skillGroups: { name: string; skills: Skill[] }[] = [
   {
     name: 'Web',
     skills: [
-      { name: 'TypeScript and React', places: [oracle, paperscout] },
+      { name: 'TypeScript and React', places: [spellseek, paperscout] },
       { name: 'Chrome extensions', places: [canvas] },
     ],
   },
